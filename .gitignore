@@ -1,0 +1,16 @@
+.gradle/
+build/
+*/build/
+local.properties
+.idea/
+*.iml
+.kotlin/
+# Android / IDE outputs
+*.apk
+*.aab
+captures/
+.cxx/
+.externalNativeBuild/
+.DS_Store
+__pycache__/
+graphify-out/

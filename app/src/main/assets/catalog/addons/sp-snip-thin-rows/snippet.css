@@ -1,0 +1,11 @@
+/* Thin single-line rows (sp-snip-thin-rows)
+   Idea from Spicetify Marketplace snippet entry: "Thin Library Sidebar Rows"
+   Source: https://github.com/spicetify/marketplace/blob/main/resources/snippets.json
+   The per-snippet contributor is not recorded in snippets.json. Marketplace repository: MIT License,
+   Copyright (c) 2021 CharlieS1103 + theRealPadster. The CSS below is written for Modulo's own selectors;
+   no Spotify-specific CSS is copied. Used under the MIT License: https://github.com/spicetify/marketplace/blob/main/LICENSE */
+.list .item { min-height: 42px; padding: 3px 0; gap: 10px; contain-intrinsic-size: auto 42px; }
+.list .item .thumb { width: 30px; height: 30px; border-radius: 4px; }
+.list .item .grow { display: flex; align-items: baseline; gap: 8px; }
+.list .item .grow .t1 { flex: 0 1 auto; max-width: 70%; min-width: 0; font-size: 14px; }
+.list .item .grow .t2 { flex: 1 1 0; min-width: 0; margin-top: 0; font-size: 12px; }

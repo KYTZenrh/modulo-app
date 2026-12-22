@@ -1,0 +1,8 @@
+/* Slow gradient reveal (sp-snip-smooth-reveal-gradient)
+   Idea from Spicetify Marketplace snippet entry: "Smooth Reveal Playlist Gradient"
+   Source: https://github.com/spicetify/marketplace/blob/main/resources/snippets.json
+   The per-snippet contributor is not recorded in snippets.json. Marketplace repository: MIT License,
+   Copyright (c) 2021 CharlieS1103 + theRealPadster. The CSS below is written for Modulo's own selectors;
+   no Spotify-specific CSS is copied. Used under the MIT License: https://github.com/spicetify/marketplace/blob/main/LICENSE */
+@property --hero-tint { syntax: "<color>"; inherits: false; initial-value: transparent; }
+.header { transition: --hero-tint 2.5s ease; }

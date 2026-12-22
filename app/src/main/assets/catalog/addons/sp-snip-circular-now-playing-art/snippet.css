@@ -1,0 +1,7 @@
+/* Circular Now Playing art (sp-snip-circular-now-playing-art)
+   Idea from Spicetify Marketplace snippet entry: "Circular Album Art"
+   Source: https://github.com/spicetify/marketplace/blob/main/resources/snippets.json
+   The per-snippet contributor is not recorded in snippets.json. Marketplace repository: MIT License,
+   Copyright (c) 2021 CharlieS1103 + theRealPadster. The CSS below is written for Modulo's own selectors;
+   no Spotify-specific CSS is copied. Used under the MIT License: https://github.com/spicetify/marketplace/blob/main/LICENSE */
+#np .art, #np .art > img, #mini .thumb, #mini .thumb > img { border-radius: 50%; }

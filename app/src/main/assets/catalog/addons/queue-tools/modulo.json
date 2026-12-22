@@ -1,0 +1,11 @@
+{
+  "id": "queue-tools",
+  "name": "Queue tools",
+  "version": "1.0.0",
+  "type": "extension",
+  "description": "Inspired by Spicetify's queue extensions (Quick Queue, Queue Time; written from scratch for Modulo). Adds \"Queue: remove duplicates\", \"Queue: clear upcoming\" (keeps the current track) and \"Queue: remove played\" to every track's menu; they act on the whole queue. The top-bar button shows how many tracks are queued and roughly how much time is left.",
+  "author": "Modulo",
+  "main": "index.js",
+  "files": ["modulo.json", "index.js"],
+  "permissions": ["player:read", "queue", "ui"]
+}

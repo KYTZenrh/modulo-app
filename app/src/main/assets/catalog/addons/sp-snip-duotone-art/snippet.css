@@ -1,0 +1,8 @@
+/* Duotone artwork (sp-snip-duotone-art)
+   Idea from Spicetify Marketplace snippet entry: "Duotone Album Art"
+   Source: https://github.com/spicetify/marketplace/blob/main/resources/snippets.json
+   The per-snippet contributor is not recorded in snippets.json. Marketplace repository: MIT License,
+   Copyright (c) 2021 CharlieS1103 + theRealPadster. The CSS below is written for Modulo's own selectors;
+   no Spotify-specific CSS is copied. Used under the MIT License: https://github.com/spicetify/marketplace/blob/main/LICENSE */
+.thumb.loaded > img, .cover.loaded > img, .art.loaded > img { filter: grayscale(1) contrast(1.05); }
+.thumb.loaded::after, .cover.loaded::after, .art.loaded::after { content: ""; position: absolute; inset: 0; background: var(--accent); mix-blend-mode: multiply; pointer-events: none; }

@@ -1,0 +1,1266 @@
+{
+ "schemaVersion": 1,
+ "name": "Bundled catalog",
+ "addons": [
+  {
+   "id": "compact-rows",
+   "name": "Compact rows",
+   "version": "1.0.0",
+   "type": "snippet",
+   "description": "Smaller track rows and thumbnails so more fits on screen.",
+   "author": "Modulo",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:addons/compact-rows/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "867ad4bd57a840a8d94c26554ee5f36415df1d5057ea0b9fe9e04a74d700fe02",
+     "size": 264
+    },
+    {
+     "path": "snippet.css",
+     "sha256": "a7740e26041e429d13d129b7c16b442d60c394187906f3ae287d19a1593ebdcf",
+     "size": 165
+    }
+   ]
+  },
+  {
+   "id": "cover-ambience",
+   "name": "Cover ambience",
+   "version": "1.0.0",
+   "type": "snippet",
+   "description": "Inspired by Spicetify's cover-ambience snippets (written from scratch for Modulo). A soft glow in the current artwork's colour behind the app. Uses the host's --art colour; without it the background stays unchanged.",
+   "author": "Modulo",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:addons/cover-ambience/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "37cc79e7c5994d9f944636098a8c62e1f3e3018479b32432dece154279daf8b7",
+     "size": 426
+    },
+    {
+     "path": "snippet.css",
+     "sha256": "96942f9390a4bb20e7ba1d6167ecaf855b9ab1e9326dc952c8d072f3389276b9",
+     "size": 492
+    }
+   ]
+  },
+  {
+   "id": "listening-stats",
+   "name": "Listening stats",
+   "version": "1.0.0",
+   "type": "app",
+   "description": "Inspired by Spicetify's Stats app (written from scratch for Modulo). Your top tracks and top artists, ranked by how often you started them and how recently, plus your recent plays. Uses only the play history stored on this device (the last 200 different tracks); nothing leaves the phone.",
+   "author": "Modulo",
+   "permissions": [
+    "library:read"
+   ],
+   "network": [],
+   "baseUrl": "bundled:addons/listening-stats/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "b1c4a02d55ee332f11bc0a163fc7e8bf2a7eef6f98a535bcb0acee269abc6080",
+     "size": 604
+    },
+    {
+     "path": "index.html",
+     "sha256": "29c01999a40e312901624049296b90c843dec3e504404c971240833fc0058e61",
+     "size": 1216
+    },
+    {
+     "path": "app.js",
+     "sha256": "205fe9edd2d287601ae74ed569d8e989bc250e7fade5fbc1bb91a715fd461d1d",
+     "size": 4895
+    },
+    {
+     "path": "style.css",
+     "sha256": "7ad97f4f8468019143623eb243eeab63754e5a537d8f4f9c3016019bb30e6112",
+     "size": 3128
+    }
+   ]
+  },
+  {
+   "id": "loopy-loop",
+   "name": "A-B loop",
+   "version": "1.0.0",
+   "type": "extension",
+   "description": "Inspired by Spicetify's Loopy Loop extension (written from scratch for Modulo). Repeat part of a song, e.g. to practise it: tap the top-bar button once to set the start (A), again to set the end (B) and start looping, a third time to clear. Accuracy: progress updates arrive about once a second, so the jump back from B is accurate to about a second. Changing the track clears the loop.",
+   "author": "Modulo",
+   "permissions": [
+    "player:read",
+    "player:control",
+    "ui"
+   ],
+   "network": [],
+   "baseUrl": "bundled:addons/loopy-loop/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "ef0e42930db189f7b97b383d7fa74b527fbbabd33d11ed274a59430ffcf1c3cd",
+     "size": 641
+    },
+    {
+     "path": "index.js",
+     "sha256": "2ca9d44d63baffe855f367c01fe3c1cad127455fc69cbb01c9c8dad852ad1656",
+     "size": 2120
+    }
+   ]
+  },
+  {
+   "id": "lyrics",
+   "name": "Lyrics",
+   "version": "1.1.2",
+   "type": "app",
+   "description": "Synced lyrics from LRCLIB (lrclib.net, free and keyless). Follows the current track, highlights the current line, tap a line to jump there. Matching handles YouTube channel names (VEVO, - Topic, CamelCase) and falls back to a title-only search. Results are cached on the device.",
+   "author": "Modulo",
+   "permissions": [
+    "player:read",
+    "player:control",
+    "network",
+    "storage"
+   ],
+   "network": [
+    "lrclib.net"
+   ],
+   "baseUrl": "bundled:addons/lyrics/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "e8678cc4946cd160f89d40820e7ed3bb426fd080d0393ed713cf5052155f9338",
+     "size": 747
+    },
+    {
+     "path": "index.html",
+     "sha256": "28d8ead2ca32f279d11e7d109f541b19398d974175d0d9b7dd499d7aab351620",
+     "size": 493
+    },
+    {
+     "path": "match.js",
+     "sha256": "fb7c997c91d5fe59eb438d13757b5b0f1200a64c8bd82b3b357a0bdea1064b16",
+     "size": 4990
+    },
+    {
+     "path": "app.js",
+     "sha256": "dc2f229c78088f11ec9e6cfe376677bb4f109e7d4a4ae7f3014103353c3184ae",
+     "size": 5126
+    },
+    {
+     "path": "style.css",
+     "sha256": "24553db0c14e7b87208e3958fe44dc9b7b1709aab2a204f67ba3a833b05b908f",
+     "size": 769
+    }
+   ]
+  },
+  {
+   "id": "midnight-theme",
+   "name": "Midnight",
+   "version": "1.0.1",
+   "type": "theme",
+   "description": "Sample theme: glassy cards, bolder titles and three color schemes (Neon, Ember, Paper).",
+   "author": "Modulo",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:addons/midnight-theme/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "6b0773e6213eb7ec8c949e1e973fd679a761de768803a74357f471bc45ffb4d9",
+     "size": 910
+    },
+    {
+     "path": "theme.css",
+     "sha256": "db5220b6217009fdccd74c2d5941ea07e665ab55e3ec2d2b4618b77cedb92303",
+     "size": 851
+    }
+   ]
+  },
+  {
+   "id": "network-probe",
+   "name": "Network probe (no permission)",
+   "version": "1.0.0",
+   "type": "extension",
+   "description": "Test extension WITHOUT network permission (acceptance C2). Tries direct fetch, WebSocket and Modulo.Net.fetch; all must be blocked. Results appear as toasts and in its storage.",
+   "author": "Modulo",
+   "permissions": [
+    "ui",
+    "storage"
+   ],
+   "network": [],
+   "baseUrl": "bundled:addons/network-probe/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "a8c69a308fefe3cc3c23ef855eef157e86befad1ae7cb904e1db314cdd8671b9",
+     "size": 433
+    },
+    {
+     "path": "index.js",
+     "sha256": "c4d5e4ad804ba807e9665f278c7a8f24c85b57848ec46a4dd4e1d695d99cdb35",
+     "size": 1497
+    }
+   ]
+  },
+  {
+   "id": "now-playing-toast",
+   "name": "Now-playing toast",
+   "version": "1.0.1",
+   "type": "extension",
+   "description": "Sample extension: shows a toast on every track change, adds a top-bar button that says what is playing, and counts plays in its own storage.",
+   "author": "Modulo",
+   "permissions": [
+    "player:read",
+    "ui",
+    "storage"
+   ],
+   "network": [],
+   "baseUrl": "bundled:addons/now-playing-toast/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "88052f7af7348852deb7ef38b9c2f9f14f93ac4677f58e0744d6c86a7f5bce15",
+     "size": 404
+    },
+    {
+     "path": "index.js",
+     "sha256": "9ca5da9adbedb9ff84d9a2f6e003c70b28e4eb256053f78a3020ab6791f6ed79",
+     "size": 1083
+    }
+   ]
+  },
+  {
+   "id": "playback-speed",
+   "name": "Playback speed",
+   "version": "1.0.0",
+   "type": "extension",
+   "description": "Playback-speed control, one of the ideas from Modulo's Spicetify add-on study (written from scratch for Modulo). A top-bar button (its label shows the current speed); each tap cycles 1.0x, 1.25x, 1.5x, 0.75x and back to 1.0x. The pitch changes with the speed.",
+   "author": "Modulo",
+   "permissions": [
+    "player:read",
+    "player:control",
+    "ui"
+   ],
+   "network": [],
+   "baseUrl": "bundled:addons/playback-speed/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "b9d080745422122adddc261caabc23e1eab62d0cad3b96a4a965748c774a6c7b",
+     "size": 524
+    },
+    {
+     "path": "index.js",
+     "sha256": "7d65df7e4dcaaf33492f624cb7b3117c5e74149163471d47c4b7a6417c42f94b",
+     "size": 830
+    }
+   ]
+  },
+  {
+   "id": "playlist-check",
+   "name": "Playlists containing this",
+   "version": "1.0.0",
+   "type": "extension",
+   "description": "Inspired by Spicetify's \"which playlists contain this song\" extensions (written from scratch for Modulo). Adds \"Which playlists contain this?\" to every track's menu and lists your local playlists that include the track, and whether it is a liked song.",
+   "author": "Modulo",
+   "permissions": [
+    "library:read",
+    "ui"
+   ],
+   "network": [],
+   "baseUrl": "bundled:addons/playlist-check/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "bf746f9e35361efd83fd182c301c75c10f02970f1d1b82fe9ea36703efa44c94",
+     "size": 514
+    },
+    {
+     "path": "index.js",
+     "sha256": "15a9baf6559bead202dd89182046776eb0e82447625a814b66069de5ecfb0441",
+     "size": 1142
+    }
+   ]
+  },
+  {
+   "id": "queue-tools",
+   "name": "Queue tools",
+   "version": "1.0.0",
+   "type": "extension",
+   "description": "Inspired by Spicetify's queue extensions (Quick Queue, Queue Time; written from scratch for Modulo). Adds \"Queue: remove duplicates\", \"Queue: clear upcoming\" (keeps the current track) and \"Queue: remove played\" to every track's menu; they act on the whole queue. The top-bar button shows how many tracks are queued and roughly how much time is left.",
+   "author": "Modulo",
+   "permissions": [
+    "player:read",
+    "queue",
+    "ui"
+   ],
+   "network": [],
+   "baseUrl": "bundled:addons/queue-tools/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "d6525b4095c54b6ef7c5cf639ce1c2d0ef36720ed8fd168a7502502b4f119a36",
+     "size": 605
+    },
+    {
+     "path": "index.js",
+     "sha256": "17d1861a31e1b048dd0d8448b0657c7140f851102f9f998bc72959bff64a19fd",
+     "size": 3368
+    }
+   ]
+  },
+  {
+   "id": "round-art",
+   "name": "Round artwork",
+   "version": "1.0.0",
+   "type": "snippet",
+   "description": "Circular artwork everywhere, like a record.",
+   "author": "Modulo",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:addons/round-art/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "9c5c1bfbad83ea25d3541ada90a233ddead9a56c57f6c54b67dcf48d11c45930",
+     "size": 248
+    },
+    {
+     "path": "snippet.css",
+     "sha256": "496804547bbc1116cf94ea678f43ff5ad0dc04171bb186e9aa9a812870473541",
+     "size": 76
+    }
+   ]
+  },
+  {
+   "id": "sleep-timer",
+   "name": "Sleep timer button",
+   "version": "1.0.1",
+   "type": "extension",
+   "description": "Bundled example: a moon top-bar button that cycles 15 / 30 / 60 minutes / off and pauses playback when the time is up.",
+   "author": "Modulo",
+   "permissions": [
+    "player:control",
+    "ui"
+   ],
+   "network": [],
+   "baseUrl": "bundled:addons/sleep-timer/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "6fa5856db577e11e05082f5c12089b5fbec3103f07d85b0c5194053ca304bd4c",
+     "size": 369
+    },
+    {
+     "path": "index.js",
+     "sha256": "1df75c802eb78061398e9e7f15197d29ddf0876b5ae00daf0b5aaec9c51a35be",
+     "size": 1222
+    }
+   ]
+  },
+  {
+   "id": "sp-snip-be-square",
+   "name": "Be square",
+   "version": "1.0.0",
+   "type": "snippet",
+   "description": "Spicetify Marketplace idea (MIT), rewritten for Modulo. Removes rounded corners on artwork, the mini player, cards, sheets and dialogs. Circular artist art stays round.",
+   "author": "Modulo (idea: Spicetify Marketplace contributors)",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:addons/sp-snip-be-square/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "939fe00bca8faa8e21bcd9310592f811fa420dfdeabd1904fa65e05d0947dc8a",
+     "size": 584
+    },
+    {
+     "path": "snippet.css",
+     "sha256": "7680153b51bcf4a1074126ed02ddcc13bace7e2a4e697af9ea299c5e3aa4dd36",
+     "size": 716
+    }
+   ]
+  },
+  {
+   "id": "sp-snip-better-lyrics-style",
+   "name": "Focused lyrics",
+   "version": "1.0.1",
+   "type": "snippet",
+   "description": "Spicetify Marketplace idea (MIT), rewritten for Modulo. Lyrics: the current line is sharp and slightly larger, the others are softly blurred. Plain (unsynced) lyrics are left untouched.",
+   "author": "Modulo (idea: Spicetify Marketplace contributors)",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:addons/sp-snip-better-lyrics-style/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "7550e0e43ceec0fc51e309091fb2cdd1722f5b9771fc64774b9940f1f84ba1e0",
+     "size": 631
+    },
+    {
+     "path": "snippet.css",
+     "sha256": "afbdd540d811a26c4221ee4230db6464ed31afbfdd2cb82ea463e2118381555f",
+     "size": 831
+    }
+   ]
+  },
+  {
+   "id": "sp-snip-centered-lyrics",
+   "name": "Centered lyrics",
+   "version": "1.0.1",
+   "type": "snippet",
+   "description": "Spicetify Marketplace idea (MIT), rewritten for Modulo. Centers lyrics text (synced and plain) in the lyrics card and the full-screen lyrics.",
+   "author": "Modulo (idea: Spicetify Marketplace contributors)",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:addons/sp-snip-centered-lyrics/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "02126cf3e931a88820538e5515bd1f8120f871d0ea5dc4386fa36bc3414e61e9",
+     "size": 584
+    },
+    {
+     "path": "snippet.css",
+     "sha256": "34e3d6226daefac623d2aa40149611a660f5cf4b06ea6107a774189e846914fa",
+     "size": 788
+    }
+   ]
+  },
+  {
+   "id": "sp-snip-circular-now-playing-art",
+   "name": "Circular Now Playing art",
+   "version": "1.0.0",
+   "type": "snippet",
+   "description": "Spicetify Marketplace idea (MIT), rewritten for Modulo. Makes the current artwork circular, like a record, in Now Playing and the mini player. Everything else stays square.",
+   "author": "Modulo (idea: Spicetify Marketplace contributors)",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:addons/sp-snip-circular-now-playing-art/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "a7d711df0fff21c9d1ec4fccb7cfabf69206cb2aa325496e48660252e257c0e3",
+     "size": 618
+    },
+    {
+     "path": "snippet.css",
+     "sha256": "79354e00e2031b9ed12362de33859f63d3d8523e64ef4bf76c713f8002c2fcc6",
+     "size": 639
+    }
+   ]
+  },
+  {
+   "id": "sp-snip-dark-lyrics",
+   "name": "Dark lyrics",
+   "version": "1.0.0",
+   "type": "snippet",
+   "description": "Spicetify Marketplace idea (MIT), rewritten for Modulo. Lyrics sit on a near-black gradient with a white current line and dim other lines, regardless of the artwork colour or light mode.",
+   "author": "Modulo (idea: Spicetify Marketplace contributors)",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:addons/sp-snip-dark-lyrics/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "08d7604244453a11f0984ed392e249278bc056c8104567972c0dad5be30c525f",
+     "size": 606
+    },
+    {
+     "path": "snippet.css",
+     "sha256": "0360cdc973eaf2c8a100ac6f25ba304ee7fece2a1cf03fa184dbb9b61b13abc7",
+     "size": 835
+    }
+   ]
+  },
+  {
+   "id": "sp-snip-declutter-now-playing",
+   "name": "Declutter Now Playing",
+   "version": "1.0.0",
+   "type": "snippet",
+   "description": "Spicetify Marketplace idea (MIT), rewritten for Modulo. Now Playing shows only artwork, title, seek bar and transport controls: hides the sleep/lyrics/queue row, the playback-method line and the lyrics card.",
+   "author": "Modulo (idea: Spicetify Marketplace contributors)",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:addons/sp-snip-declutter-now-playing/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "f8e64ce677a3234acdaa4d1e76bba193524b0b62fc10ec20da92e7ea55cce9eb",
+     "size": 647
+    },
+    {
+     "path": "snippet.css",
+     "sha256": "3ea91a4d18c042870d2cefa11437085ef8831feaaf900b1f3afccd714738da35",
+     "size": 632
+    }
+   ]
+  },
+  {
+   "id": "sp-snip-duotone-art",
+   "name": "Duotone artwork",
+   "version": "1.0.0",
+   "type": "snippet",
+   "description": "Spicetify Marketplace idea (MIT), rewritten for Modulo. Shows all artwork in two tones: black to your accent colour. Uses the theme accent, so changing the colour scheme changes the duotone.",
+   "author": "Modulo (idea: Spicetify Marketplace contributors)",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:addons/sp-snip-duotone-art/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "bd996f14fd1ecd376733997b3512fc2bd43c90f9700db7ec576b965091cff3fe",
+     "size": 614
+    },
+    {
+     "path": "snippet.css",
+     "sha256": "b8d195326d04e390096ba9cc06c02b2437247a045f5d32be184a3b163fa30b27",
+     "size": 819
+    }
+   ]
+  },
+  {
+   "id": "sp-snip-hide-header-cover",
+   "name": "Hide album/playlist cover",
+   "version": "1.0.0",
+   "type": "snippet",
+   "description": "Spicetify Marketplace idea (MIT), rewritten for Modulo. Hides the big cover on album and playlist pages (artist pages keep their round photo).",
+   "author": "Modulo (idea: Spicetify Marketplace contributors)",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:addons/sp-snip-hide-header-cover/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "1c788b5c00c53d92ad6aa7d4aaac5854234b7413519959c560c6924c86e27802",
+     "size": 582
+    },
+    {
+     "path": "snippet.css",
+     "sha256": "aac56764ade1302d4b03e4f4313ee2e3a3efba3d16e03b8b12f9785a1bf7bc12",
+     "size": 637
+    }
+   ]
+  },
+  {
+   "id": "sp-snip-hide-lyrics-button",
+   "name": "Hide lyrics button",
+   "version": "1.0.0",
+   "type": "snippet",
+   "description": "Spicetify Marketplace idea (MIT), rewritten for Modulo. Hides the Lyrics button in Now Playing's row of secondary actions. The lyrics card itself (and its own expand button) is not hidden.",
+   "author": "Modulo (idea: Spicetify Marketplace contributors)",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:addons/sp-snip-hide-lyrics-button/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "481f40c5b8ed09c9a43cdb1f562fa3e5372a2a48a16b315e9c8e0b1694dd5e59",
+     "size": 622
+    },
+    {
+     "path": "snippet.css",
+     "sha256": "7b6d01575f91b8aa1ff7f49f6e85c6fde581de9990ea69061c2bd581a098c8a7",
+     "size": 593
+    }
+   ]
+  },
+  {
+   "id": "sp-snip-hide-playing-icon",
+   "name": "Hide playing animation icon",
+   "version": "1.0.0",
+   "type": "snippet",
+   "description": "Spicetify Marketplace idea (MIT), rewritten for Modulo. Hides the little equalizer icon on the currently playing row (the row title still turns accent-coloured, and ranked rows keep their number).",
+   "author": "Modulo (idea: Spicetify Marketplace contributors)",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:addons/sp-snip-hide-playing-icon/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "42967220db1ad90e08d4ae38ac9cb50295031ba96426e71b75b849c103b6d14d",
+     "size": 638
+    },
+    {
+     "path": "snippet.css",
+     "sha256": "b15c7dc202316c0169bde82950dd6f7d0c5941734bd45912a79759c179557414",
+     "size": 638
+    }
+   ]
+  },
+  {
+   "id": "sp-snip-hide-recently-played",
+   "name": "Hide Recently played",
+   "version": "1.0.0",
+   "type": "snippet",
+   "description": "Spicetify Marketplace idea (MIT), rewritten for Modulo. Hides the \"Recently played\" shelf on Home. The same switch exists in Settings > Hide UI parts; this snippet does the same thing as an add-on.",
+   "author": "Modulo (idea: Spicetify Marketplace contributors)",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:addons/sp-snip-hide-recently-played/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "a34704dd9f70e07d96729b29ba7d0d186979836e7a6ae33f62e0e4e0a27c8bd0",
+     "size": 637
+    },
+    {
+     "path": "snippet.css",
+     "sha256": "30f868904f91d6851eb4d38ed9d9db1f6f1276dbb01430a4b5347dee5faa82c0",
+     "size": 633
+    }
+   ]
+  },
+  {
+   "id": "sp-snip-no-top-gradient",
+   "name": "No header gradient",
+   "version": "1.0.0",
+   "type": "snippet",
+   "description": "Spicetify Marketplace idea (MIT), rewritten for Modulo. Removes the artwork colour wash at the top of album, artist and playlist pages.",
+   "author": "Modulo (idea: Spicetify Marketplace contributors)",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:addons/sp-snip-no-top-gradient/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "82618cc6f6829ae7618cacdc9e619a3076f3fd6fbcf89aacf3ebb115b2b45628",
+     "size": 566
+    },
+    {
+     "path": "snippet.css",
+     "sha256": "68e36313e59e632af72190bd1862137cd4b3822d85a373159645d89feb1da89a",
+     "size": 572
+    }
+   ]
+  },
+  {
+   "id": "sp-snip-pill-player",
+   "name": "Pill player",
+   "version": "1.0.0",
+   "type": "snippet",
+   "description": "Spicetify Marketplace idea (MIT), rewritten for Modulo. Turns the mini player into a translucent glass pill with a round thumbnail. Uses backdrop blur, which costs a little GPU while scrolling under it; disable the add-on if scrolling feels heavy.",
+   "author": "Modulo (idea: Spicetify Marketplace contributors)",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:addons/sp-snip-pill-player/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "0e02bb3b4031de828667afbcf7d39ff835dad1a3e18b2396e2ebe4c2f5aa7286",
+     "size": 667
+    },
+    {
+     "path": "snippet.css",
+     "sha256": "e5cea2e00096694637047fa529467c1555600127fae9405139f055bedd9a847c",
+     "size": 960
+    }
+   ]
+  },
+  {
+   "id": "sp-snip-pretty-lyrics",
+   "name": "Pretty lyrics",
+   "version": "1.0.0",
+   "type": "snippet",
+   "description": "Spicetify Marketplace idea (MIT), rewritten for Modulo. Removes the tinted card behind the lyrics (full-screen lyrics use the plain app background) and dims inactive lines to a soft translucent tone so the current line stands out.",
+   "author": "Modulo (idea: Spicetify Marketplace contributors)",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:addons/sp-snip-pretty-lyrics/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "6ae6035f78472d17cf05402d32d5b07f899242a58621e99f215e3ac9070992ce",
+     "size": 654
+    },
+    {
+     "path": "snippet.css",
+     "sha256": "a0784039cede6b2f1f3b45a25cc0331bd4a74a6451449832c35ae842405e5cb6",
+     "size": 996
+    }
+   ]
+  },
+  {
+   "id": "sp-snip-rotating-cover-art",
+   "name": "Rotating cover art",
+   "version": "1.0.0",
+   "type": "snippet",
+   "description": "Spicetify Marketplace idea (MIT), rewritten for Modulo. Circular Now Playing cover that rotates (10 s per turn) while Now Playing is open. Modulo does not tell the page whether playback is paused, so it also turns while paused. Respects the reduced-motion setting.",
+   "author": "Modulo (idea: Spicetify Marketplace contributors)",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:addons/sp-snip-rotating-cover-art/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "23d70d89c75c83b939832b0ace23c0292197c91b95091eef472e4f448b49b007",
+     "size": 698
+    },
+    {
+     "path": "snippet.css",
+     "sha256": "82242d242655fd5717dde7886f70352d4b460fec613f925b6540f654042425ae",
+     "size": 901
+    }
+   ]
+  },
+  {
+   "id": "sp-snip-rounded-buttons",
+   "name": "Rounded-square buttons",
+   "version": "1.0.0",
+   "type": "snippet",
+   "description": "Spicetify Marketplace idea (MIT), rewritten for Modulo. Buttons, chips, switches and toggle groups get rounded-square corners instead of Modulo's pills and circles.",
+   "author": "Modulo (idea: Spicetify Marketplace contributors)",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:addons/sp-snip-rounded-buttons/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "0e35297091245663dd34beae2352ac32f5ac04c58cbd048bd63e7b7d5bee5991",
+     "size": 599
+    },
+    {
+     "path": "snippet.css",
+     "sha256": "ea523971b2eacc4e7b99b919b7d7683d30c00ffc959029362e87379e8881f0f1",
+     "size": 823
+    }
+   ]
+  },
+  {
+   "id": "sp-snip-rounded-images",
+   "name": "Rounded images",
+   "version": "1.0.0",
+   "type": "snippet",
+   "description": "Spicetify Marketplace idea (MIT), rewritten for Modulo. Larger rounded corners on artwork: track thumbnails, cards, album/playlist headers and the Now Playing cover. Artist circles stay circular.",
+   "author": "Modulo (idea: Spicetify Marketplace contributors)",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:addons/sp-snip-rounded-images/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "9fcc3d84e5078432331b19b1d4fe9cb0d8497eee9c15c26f239e43c58ebadf95",
+     "size": 621
+    },
+    {
+     "path": "snippet.css",
+     "sha256": "9e6e88173dcc80664b8729507ac8b513a1a02e2e71322b9bc1a8ae411f11da5c",
+     "size": 692
+    }
+   ]
+  },
+  {
+   "id": "sp-snip-rounded-now-playing-bar",
+   "name": "Rounded mini player",
+   "version": "1.0.0",
+   "type": "snippet",
+   "description": "Spicetify Marketplace idea (MIT), rewritten for Modulo. Rounder corners on the mini player bar so it matches the rest of the UI.",
+   "author": "Modulo (idea: Spicetify Marketplace contributors)",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:addons/sp-snip-rounded-now-playing-bar/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "b4b29da24f1c9503ddde0d69d716365fcc377e97440676576829a58e7583167a",
+     "size": 568
+    },
+    {
+     "path": "snippet.css",
+     "sha256": "ccdf8d7d69b8d02814f3a3d972dcf01bfc9809a105614aed46015c3762288a28",
+     "size": 588
+    }
+   ]
+  },
+  {
+   "id": "sp-snip-rounded-thicker-bars",
+   "name": "Rounded thicker bars",
+   "version": "1.0.0",
+   "type": "snippet",
+   "description": "Spicetify Marketplace idea (MIT), rewritten for Modulo. Thick, fully rounded seek bar (12 px) with a larger knob in Now Playing, and a rounded thicker line on the mini player.",
+   "author": "Modulo (idea: Spicetify Marketplace contributors)",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:addons/sp-snip-rounded-thicker-bars/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "c781fc831f4af25d179cda0920d10db44d0a0865f96aa190e471412c97157dc5",
+     "size": 613
+    },
+    {
+     "path": "snippet.css",
+     "sha256": "60e43400adf4c1fee9dc2f02ddf71d22448778d1244a207322bb51ebf0df8628",
+     "size": 770
+    }
+   ]
+  },
+  {
+   "id": "sp-snip-smaller-np-art",
+   "name": "Smaller Now Playing art",
+   "version": "1.0.0",
+   "type": "snippet",
+   "description": "Spicetify Marketplace idea (MIT), rewritten for Modulo. Shrinks the Now Playing cover to about 60 % width so more of the controls and lyrics fit on screen.",
+   "author": "Modulo (idea: Spicetify Marketplace contributors)",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:addons/sp-snip-smaller-np-art/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "5c64dcdfe3141dc7dece835ea57525d808b19040fd1b177c8cbba1c012ab5643",
+     "size": 590
+    },
+    {
+     "path": "snippet.css",
+     "sha256": "a4f17442fcd5df10dd9bb4ffb8128e6a31db5d97f4b97ba2cb3e18fc490ea5b0",
+     "size": 651
+    }
+   ]
+  },
+  {
+   "id": "sp-snip-smooth-reveal-gradient",
+   "name": "Slow gradient reveal",
+   "version": "1.0.0",
+   "type": "snippet",
+   "description": "Spicetify Marketplace idea (MIT), rewritten for Modulo. The artwork colour wash on album, artist and playlist headers fades in slowly (2.5 s) once the colour is computed, instead of snapping in.",
+   "author": "Modulo (idea: Spicetify Marketplace contributors)",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:addons/sp-snip-smooth-reveal-gradient/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "e18ec2d85b4c0d3e0e8cd9146b5b4a72432a00c2ccfb0c383b647e9c58004ac6",
+     "size": 634
+    },
+    {
+     "path": "snippet.css",
+     "sha256": "dbd294dccdaee30815705232ed3c50481e7f21cb92f60917459dd6cb3871595d",
+     "size": 700
+    }
+   ]
+  },
+  {
+   "id": "sp-snip-spinning-cd-art",
+   "name": "Spinning CD cover",
+   "version": "1.0.0",
+   "type": "snippet",
+   "description": "Spicetify Marketplace idea (MIT), rewritten for Modulo. Now Playing cover becomes a slowly spinning CD with a centre hole and grooves (one turn per 90 s; the original uses 360 s, shortened so the motion is visible). Spins while paused too. Respects reduced motion.",
+   "author": "Modulo (idea: Spicetify Marketplace contributors)",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:addons/sp-snip-spinning-cd-art/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "ad1fc46a13b8c773dba89896064ca0d16e79846b939037a0e169a5bc30044fde",
+     "size": 694
+    },
+    {
+     "path": "snippet.css",
+     "sha256": "c3e89bd23005fe9e230f4828d6d14501af5e2b1aa09b2b29e9171a4ec3086fea",
+     "size": 1561
+    }
+   ]
+  },
+  {
+   "id": "sp-snip-thicker-bars",
+   "name": "Thicker progress bars",
+   "version": "1.0.0",
+   "type": "snippet",
+   "description": "Spicetify Marketplace idea (MIT), rewritten for Modulo. Thicker seek bar in Now Playing (10 px) and a thicker progress line on the mini player.",
+   "author": "Modulo (idea: Spicetify Marketplace contributors)",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:addons/sp-snip-thicker-bars/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "0f14a980dd30b367fb85836a74c435d4bc66b3180f554499a614cd94caeb3d04",
+     "size": 574
+    },
+    {
+     "path": "snippet.css",
+     "sha256": "f2fef830d1281c10cb1463ce7c27b4fe088ea9b9ca2169ca4f782cbd56a7e75a",
+     "size": 644
+    }
+   ]
+  },
+  {
+   "id": "sp-snip-thin-rows",
+   "name": "Thin single-line rows",
+   "version": "1.0.0",
+   "type": "snippet",
+   "description": "Spicetify Marketplace idea (MIT), rewritten for Modulo. Single-line track rows: title and artist on one line with a small thumbnail (more rows per screen than Compact rows).",
+   "author": "Modulo (idea: Spicetify Marketplace contributors)",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:addons/sp-snip-thin-rows/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "35b7658c5817efe832c997e73571d612a958319efe9ecc9faef943337ec2d099",
+     "size": 601
+    },
+    {
+     "path": "snippet.css",
+     "sha256": "dd738c13fd641b08bc9aec1027f44a4088a0b0a93de509edab9ac29615e9b2cd",
+     "size": 955
+    }
+   ]
+  },
+  {
+   "id": "sp-theme-blossom",
+   "name": "Spicetify Blossom",
+   "version": "1.0.0",
+   "type": "theme",
+   "description": "Spicetify theme \"Blossom\" by Robatortas, colours only (1 scheme: dark). Permissive licence. Source: https://github.com/spicetify/spicetify-themes/tree/main/Blossom",
+   "author": "Robatortas (Spicetify theme), converted for Modulo",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:addons/sp-theme-blossom/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "144a1e21ced4b7dd0bafaa8c48c6203cc9ba260330e560d78980dd2b0f325b77",
+     "size": 1122
+    },
+    {
+     "path": "theme.css",
+     "sha256": "e7119944cff83a70646c618060f4e83feb3be35211a9a4d64ca931946b17c6ca",
+     "size": 2603
+    }
+   ]
+  },
+  {
+   "id": "sp-theme-burntsienna",
+   "name": "Spicetify BurntSienna",
+   "version": "1.0.0",
+   "type": "theme",
+   "description": "Spicetify theme \"BurntSienna\" by pjaspinski, colours only (1 scheme: Base). MIT. Source: https://github.com/spicetify/spicetify-themes/tree/main/BurntSienna",
+   "author": "pjaspinski (Spicetify theme), converted for Modulo",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:addons/sp-theme-burntsienna/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "92ca0681737040745bf328d1b35fce2173d0152c1d3769219822e537b1f27af7",
+     "size": 995
+    },
+    {
+     "path": "theme.css",
+     "sha256": "a859948c47ade0133aeabed101bac647fa2fc7cd7903236f84bf8a8114c7567a",
+     "size": 2489
+    }
+   ]
+  },
+  {
+   "id": "sp-theme-default",
+   "name": "Spicetify Default (Ocean)",
+   "version": "1.0.0",
+   "type": "theme",
+   "description": "Spicetify theme \"Default\" by Blacksuan19, colours only (1 scheme: Ocean). MIT. Source: https://github.com/spicetify/spicetify-themes/tree/main/Default",
+   "author": "Blacksuan19 (Spicetify theme), converted for Modulo",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:addons/sp-theme-default/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "3172bb0b75338e617128a2a9348fdd6eed5bd4afa0dd1743105ff0ba61f533b9",
+     "size": 1193
+    },
+    {
+     "path": "theme.css",
+     "sha256": "d64c50f5205588d459687ae393f9af73099170eb897732143888264220b71bae",
+     "size": 2482
+    }
+   ]
+  },
+  {
+   "id": "sp-theme-dreary",
+   "name": "Spicetify Dreary",
+   "version": "1.0.0",
+   "type": "theme",
+   "description": "Spicetify theme \"Dreary\" by CharlieS1103, colours only (6 schemes: Psycho, Deeper, BIB, Mono, Golden, Graytone-Blue). MIT. Source: https://github.com/spicetify/spicetify-themes/tree/main/Dreary",
+   "author": "CharlieS1103 (Spicetify theme), converted for Modulo",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:addons/sp-theme-dreary/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "cc3523ba096bd697ea9e34969f90254925fcca079975cd41702767745def4632",
+     "size": 3727
+    },
+    {
+     "path": "theme.css",
+     "sha256": "32efe85091381ea77debdd279ddfbb9da35d59f7d504db391abf4c5341a11f34",
+     "size": 2471
+    }
+   ]
+  },
+  {
+   "id": "sp-theme-dribbblish",
+   "name": "Spicetify Dribbblish",
+   "version": "1.0.0",
+   "type": "theme",
+   "description": "Spicetify theme \"Dribbblish\" by khanhas, harbassan, colours only (19 schemes: base, white, dark, dracula, nord-light, nord-dark, purple, samurai, beach-sunset, gruvbox, gruvbox-material-dark, rosepine, lunar, catppuccin-latte, c). MIT. Source: https://github.com/spicetify/spicetify-themes/tree/main/Dribbblish",
+   "author": "khanhas, harbassan (Spicetify theme), converted for Modulo",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:addons/sp-theme-dribbblish/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "9ce3d5f36c80a2919c4d475373bde2432b802137bacf94e71db40a2ee639745e",
+     "size": 12235
+    },
+    {
+     "path": "theme.css",
+     "sha256": "99dcc031f7ad70ddbb4da850305d711bcf706375b3283d2f7196da62508f54ba",
+     "size": 2563
+    }
+   ]
+  },
+  {
+   "id": "sp-theme-flow",
+   "name": "Spicetify Flow",
+   "version": "1.0.0",
+   "type": "theme",
+   "description": "Spicetify theme \"Flow\" by Ian Liao, Victoria Zhang, Yu Sung Lee, Alex Casieri, colours only (5 schemes: Pink, Green, Silver, Violet, Ocean). MIT. Source: https://github.com/spicetify/spicetify-themes/tree/main/Flow",
+   "author": "Ian Liao, Victoria Zhang, Yu Sung Lee, Alex Casieri (Spicetify theme), converted for Modulo",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:addons/sp-theme-flow/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "ceabe6f2152ad815cf7c4e0c98b3de94c6bef2897d4c407e575282c51ceafa55",
+     "size": 3086
+    },
+    {
+     "path": "theme.css",
+     "sha256": "0d53da8cd5a1482a58a30c813fb4c6f110cc18463a905dd57fb1ada469becfde",
+     "size": 2678
+    }
+   ]
+  },
+  {
+   "id": "sp-theme-matte",
+   "name": "Spicetify Matte",
+   "version": "1.0.0",
+   "type": "theme",
+   "description": "Spicetify theme \"Matte\" by darkthemer, colours only (10 schemes: matte, periwinkle, periwinkle-dark, porcelain, rose-pine-moon, gray-dark1, gray-dark2, gray-dark3, gray, gray-light). MIT. Source: https://github.com/spicetify/spicetify-themes/tree/main/Matte",
+   "author": "darkthemer (Spicetify theme), converted for Modulo",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:addons/sp-theme-matte/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "cbb06abce63c1588f8759b1ad7a36bca0ec0d13d77fdf2d8a6ba3aa14ee5fce7",
+     "size": 5910
+    },
+    {
+     "path": "theme.css",
+     "sha256": "5dbceac30b4e6d6c968c49be38c07e701a16da5c51659e4195279aad8312fc00",
+     "size": 2465
+    }
+   ]
+  },
+  {
+   "id": "sp-theme-nightlight",
+   "name": "Spicetify Nightlight",
+   "version": "1.0.0",
+   "type": "theme",
+   "description": "Spicetify theme \"Nightlight\" by iTenerai (README credit), colours only (1 scheme: Nightlight Colors). MIT. Source: https://github.com/spicetify/spicetify-themes/tree/main/Nightlight",
+   "author": "iTenerai (README credit) (Spicetify theme), converted for Modulo",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:addons/sp-theme-nightlight/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "5537f101fc39b12545f6825551352b7e39d97529fa15f80a1414736c661fa64a",
+     "size": 1245
+    },
+    {
+     "path": "theme.css",
+     "sha256": "6c5f9962f7a534a8dd4001619727315cc5904249efafb41324065c6a5a883290",
+     "size": 2499
+    }
+   ]
+  },
+  {
+   "id": "sp-theme-onepunch",
+   "name": "Spicetify Onepunch",
+   "version": "1.0.0",
+   "type": "theme",
+   "description": "Spicetify theme \"Onepunch\" by okarin001, colours only (3 schemes: dark, light, legacy). MIT. Source: https://github.com/spicetify/spicetify-themes/tree/main/Onepunch",
+   "author": "okarin001 (Spicetify theme), converted for Modulo",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:addons/sp-theme-onepunch/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "2e2bbade49142b0abc7929818ddb3a58b79f81d566ec10fd3cf5cc701a76c30a",
+     "size": 2503
+    },
+    {
+     "path": "theme.css",
+     "sha256": "14cfa2979c78fe252fb170900c78d6f179fdf9fb3185e0be6d08d48928365ebf",
+     "size": 2450
+    }
+   ]
+  },
+  {
+   "id": "sp-theme-sharkblue",
+   "name": "Spicetify SharkBlue",
+   "version": "1.0.0",
+   "type": "theme",
+   "description": "Spicetify theme \"SharkBlue\" by Mr Biscuit, colours only (1 scheme: Base). MIT. Source: https://github.com/spicetify/spicetify-themes/tree/main/SharkBlue",
+   "author": "Mr Biscuit (Spicetify theme), converted for Modulo",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:addons/sp-theme-sharkblue/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "3fdf0127cd9bba76b09eb84363833bbb72244e1eb3a923e67b6aceed52f584ca",
+     "size": 985
+    },
+    {
+     "path": "theme.css",
+     "sha256": "163b1f3d2d912e77d0650224f85b473a25513255ef08c943305806231c870344",
+     "size": 2481
+    }
+   ]
+  },
+  {
+   "id": "sp-theme-sleek",
+   "name": "Spicetify Sleek",
+   "version": "1.0.0",
+   "type": "theme",
+   "description": "Spicetify theme \"Sleek\" by harbassan, colours only (19 schemes: Wealthy, Cherry, Coral, Deep, Greener, Deeper, Psycho, UltraBlack, Nord, Futura, Elementary, BladeRunner, Dracula, VantaBlack, RosePine, Eldritch, Cat). MIT. Source: https://github.com/spicetify/spicetify-themes/tree/main/Sleek",
+   "author": "harbassan (Spicetify theme), converted for Modulo",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:addons/sp-theme-sleek/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "6b357f13a52b3a1ee6b2aceabe8ed6e3c5831645f23b5a1eaae6d8c0c847be2b",
+     "size": 9287
+    },
+    {
+     "path": "theme.css",
+     "sha256": "4d2b2d07d9f498026a269be7ac7237de522a31747ab02908f4d2e3467ee923f3",
+     "size": 2464
+    }
+   ]
+  },
+  {
+   "id": "sp-theme-starrynight",
+   "name": "Spicetify StarryNight",
+   "version": "1.0.0",
+   "type": "theme",
+   "description": "Spicetify theme \"StarryNight\" by Brandon Chen, Julissa Laignelet, colours only (7 schemes: Base, Cotton-candy, Forest, Galaxy, Orange, Sky, Sunrise). MIT. Source: https://github.com/spicetify/spicetify-themes/tree/main/StarryNight",
+   "author": "Brandon Chen, Julissa Laignelet (Spicetify theme), converted for Modulo",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:addons/sp-theme-starrynight/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "17b543e0dfffe7eff45c483f284f13bf341318ca58f81d9c531581e4055cdf6d",
+     "size": 5254
+    },
+    {
+     "path": "theme.css",
+     "sha256": "2f637eeb6db961a41cb62c0cea629ce7e39220dceb11c2faf8cf82bcb6ed0942",
+     "size": 2510
+    }
+   ]
+  },
+  {
+   "id": "sp-theme-text",
+   "name": "Spicetify text",
+   "version": "1.0.0",
+   "type": "theme",
+   "description": "Spicetify theme \"text\" by darkthemer, colours only (24 schemes: Spotify, Spicetify, CatppuccinMocha, CatppuccinMacchiato, CatppuccinLatte, Dracula, Gruvbox, GruvboxHard, Kanagawa, Nord, Rigel, RosePine, RosePineMoo). MIT. Source: https://github.com/spicetify/spicetify-themes/tree/main/text",
+   "author": "darkthemer (Spicetify theme), converted for Modulo",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:addons/sp-theme-text/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "d21b511e750df608751a47aa78dab59f7468c39ef3d0c89181306d065d46a69e",
+     "size": 12018
+    },
+    {
+     "path": "theme.css",
+     "sha256": "047bd5f678c6e602cb86a64ab2d1e2979d1f55a11aac1d51850a699428dc32df",
+     "size": 2461
+    }
+   ]
+  },
+  {
+   "id": "sp-theme-ziro",
+   "name": "Spicetify Ziro",
+   "version": "1.0.0",
+   "type": "theme",
+   "description": "Spicetify theme \"Ziro\" by schnensch0, colours only (16 schemes: blue-dark, blue-light, gray-dark, gray-light, green-dark, green-light, orange-dark, orange-light, purple-dark, purple-light, red-dark, red-light, rose). MIT. Source: https://github.com/spicetify/spicetify-themes/tree/main/Ziro",
+   "author": "schnensch0 (Spicetify theme), converted for Modulo",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:addons/sp-theme-ziro/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "e05b11775ea1f907eaaa71f32849f7486d060373533b012715e449e5ea77705d",
+     "size": 9217
+    },
+    {
+     "path": "theme.css",
+     "sha256": "e55c3cab6d5fbee350543cc3d2dfedb560f4ddf997c75d4cb836057abc1f9905",
+     "size": 2500
+    }
+   ]
+  },
+  {
+   "id": "trashbin",
+   "name": "Trash bin",
+   "version": "1.0.0",
+   "type": "extension",
+   "description": "Inspired by Spicetify's Trashbin extension (written from scratch for Modulo, no Spicetify code). Adds \"Trash this song\", \"Trash this artist\" and \"Untrash this song / artist\" to every track's menu. Trashed songs, and songs by trashed artists, are kept out of the queue, also by autoplay. The top-bar button shows what is in the trash bin. The list stays on this device.",
+   "author": "Modulo",
+   "permissions": [
+    "player:read",
+    "player:control",
+    "ui",
+    "storage"
+   ],
+   "network": [],
+   "baseUrl": "bundled:addons/trashbin/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "87063e5a025f844e2147fdd2983b3dbb6feefcd8a7b5e12020f71763bc4e8658",
+     "size": 639
+    },
+    {
+     "path": "index.js",
+     "sha256": "4bfd280a66e6e26d799167fd4ddd3a5260173e360749792c695914474fd65af8",
+     "size": 4130
+    }
+   ]
+  }
+ ]
+}

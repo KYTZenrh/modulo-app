@@ -1,0 +1,1 @@
+{"id":"broken-app-loop","name":"Broken: app that hangs","version":"1.0.1","type":"app","description":"C5 test: a custom app whose page loops forever. The UI watchdog must disable it and rebuild the UI; playback must continue.","author":"Modulo tests","main":"index.html","files":["modulo.json","index.html"],"permissions":[],"app":{"title":"Hanging app","icon":"triangle-alert"}}

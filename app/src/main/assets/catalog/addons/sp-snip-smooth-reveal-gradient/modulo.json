@@ -1,0 +1,15 @@
+{
+  "id": "sp-snip-smooth-reveal-gradient",
+  "name": "Slow gradient reveal",
+  "version": "1.0.0",
+  "type": "snippet",
+  "description": "Spicetify Marketplace idea (MIT), rewritten for Modulo. The artwork colour wash on album, artist and playlist headers fades in slowly (2.5 s) once the colour is computed, instead of snapping in.",
+  "author": "Modulo (idea: Spicetify Marketplace contributors)",
+  "license": "MIT (idea and source credit, see snippet.css)",
+  "source": "https://github.com/spicetify/marketplace/blob/main/resources/snippets.json",
+  "main": "snippet.css",
+  "files": [
+    "modulo.json",
+    "snippet.css"
+  ]
+}

@@ -1,0 +1,8 @@
+/* Focused lyrics (sp-snip-better-lyrics-style)
+   Idea from Spicetify Marketplace snippet entry: "Better lyrics style"
+   Source: https://github.com/spicetify/marketplace/blob/main/resources/snippets.json
+   The per-snippet contributor is not recorded in snippets.json. Marketplace repository: MIT License,
+   Copyright (c) 2021 CharlieS1103 + theRealPadster. The CSS below is written for Modulo's own selectors;
+   no Spotify-specific CSS is copied. Used under the MIT License: https://github.com/spicetify/marketplace/blob/main/LICENSE */
+.lyrics-line { filter: blur(1.5px); transform-origin: 0 50%; transition: filter .3s ease, transform .3s ease, color .25s ease; }
+.lyrics-line.active { filter: none; transform: scale(1.08); width: calc(100% / 1.08); }   /* narrower box so the enlarged line still fits the screen */

@@ -1,0 +1,24 @@
+/* Spicetify SharkBlue (sp-theme-sharkblue): colour schemes converted from the Spicetify theme "SharkBlue" by Mr Biscuit.
+   Source: https://github.com/spicetify/spicetify-themes/tree/main/SharkBlue/color.ini
+   Licence: MIT, Copyright (c) 2019 morpheusthewhite (spicetify-themes repository LICENSE)
+   Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+   documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
+   rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit
+   persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice
+   and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS
+   PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+   HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+   ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+   Only the colour values were converted (mapped onto Modulo's CSS variables); the theme's user.css targets Spotify's
+   DOM and is not included. The rules below are generic Modulo CSS that make a few more of the colours visible. */
+:root, :root[data-mode="light"] { --art-tint: var(--bg-elev); }
+.nav { background: var(--sp-player, var(--bg)); }
+#mini { background: color-mix(in srgb, var(--sp-player, var(--bg-elev-2)) 72%, var(--art-tint)); }
+.toast:not(.error) { background: var(--sp-notification, var(--fg)); color: var(--sp-notification-fg, var(--bg)); }
+.item:active, .item.playing { background: color-mix(in srgb, var(--sp-selected-row, var(--fg)) 8%, transparent); }
+.switch, #np .seek .rail, #mini .bar { background: var(--sp-button-disabled, color-mix(in srgb, var(--fg) 18%, transparent)); }
+.switch:checked { background: var(--accent); }
+.nav button.active { color: var(--sp-tab-active, var(--fg)); }
+.chip.active { background: var(--sp-tab-active, var(--fg)); color: var(--sp-tab-active-fg, var(--bg)); }
+.controls .play { background: var(--sp-button-active, var(--fg)); color: var(--sp-button-active-fg, var(--bg)); }

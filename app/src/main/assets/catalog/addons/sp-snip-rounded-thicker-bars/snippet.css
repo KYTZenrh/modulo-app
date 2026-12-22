@@ -1,0 +1,9 @@
+/* Rounded thicker bars (sp-snip-rounded-thicker-bars)
+   Idea from Spicetify Marketplace snippet entry: "Rounded Thicker Bars"
+   Source: https://github.com/spicetify/marketplace/blob/main/resources/snippets.json
+   The per-snippet contributor is not recorded in snippets.json. Marketplace repository: MIT License,
+   Copyright (c) 2021 CharlieS1103 + theRealPadster. The CSS below is written for Modulo's own selectors;
+   no Spotify-specific CSS is copied. Used under the MIT License: https://github.com/spicetify/marketplace/blob/main/LICENSE */
+#np .seek .rail { top: 8px; height: 12px; border-radius: 6px; }
+#np .seek .knob { left: -8px; top: -8px; width: 16px; height: 16px; }
+#mini .bar { left: 14px; right: 14px; bottom: 3px; height: 5px; border-radius: 3px; }

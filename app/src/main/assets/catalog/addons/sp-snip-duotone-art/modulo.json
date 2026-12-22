@@ -1,0 +1,15 @@
+{
+  "id": "sp-snip-duotone-art",
+  "name": "Duotone artwork",
+  "version": "1.0.0",
+  "type": "snippet",
+  "description": "Spicetify Marketplace idea (MIT), rewritten for Modulo. Shows all artwork in two tones: black to your accent colour. Uses the theme accent, so changing the colour scheme changes the duotone.",
+  "author": "Modulo (idea: Spicetify Marketplace contributors)",
+  "license": "MIT (idea and source credit, see snippet.css)",
+  "source": "https://github.com/spicetify/marketplace/blob/main/resources/snippets.json",
+  "main": "snippet.css",
+  "files": [
+    "modulo.json",
+    "snippet.css"
+  ]
+}

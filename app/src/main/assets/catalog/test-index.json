@@ -1,0 +1,153 @@
+{
+ "schemaVersion": 1,
+ "name": "Test add-ons (debug builds)",
+ "addons": [
+  {
+   "id": "broken-app-loop",
+   "name": "Broken: app that hangs",
+   "version": "1.0.1",
+   "type": "app",
+   "description": "C5 test: a custom app whose page loops forever. The UI watchdog must disable it and rebuild the UI; playback must continue.",
+   "author": "Modulo tests",
+   "permissions": [],
+   "network": [],
+   "baseUrl": "bundled:test-addons/broken-app-loop/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "c22fcd926a0dfd46c480af059dab50933866f49622b9f2c32c25e105d17fb419",
+     "size": 381
+    },
+    {
+     "path": "index.html",
+     "sha256": "a67474bd85fbaf806d974c7eccdd023c07a58fba36477c7755e372c15332dc6b",
+     "size": 203
+    }
+   ]
+  },
+  {
+   "id": "broken-loop",
+   "name": "Broken: infinite loop",
+   "version": "1.0.0",
+   "type": "extension",
+   "description": "C5 test: spins forever after loading. Must be terminated, disabled and reported without freezing the UI or playback.",
+   "author": "Modulo tests",
+   "permissions": [
+    "ui"
+   ],
+   "network": [],
+   "baseUrl": "bundled:test-addons/broken-loop/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "60527a3448b733eb2b12ba7160801cabbe5b41f58ad081e7f9a7f59f94e2061c",
+     "size": 320
+    },
+    {
+     "path": "index.js",
+     "sha256": "e5d6a95e103900a60dc5af729402306f77a8e3a990b3529adb4fc36fda1a973a",
+     "size": 113
+    }
+   ]
+  },
+  {
+   "id": "broken-manifest",
+   "name": "Broken: bad manifest",
+   "version": "1.0",
+   "type": "extension",
+   "permissions": [
+    "root-access"
+   ],
+   "network": [],
+   "baseUrl": "bundled:test-addons/broken-manifest/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "4b1cac9964b678492ca59b354aef6777f75ae596834d9d4cfd537a8f285a1737",
+     "size": 173
+    },
+    {
+     "path": "index.js",
+     "sha256": "252b7de3ac4aca57b605578ba8848fb42f54a396483a04633637f78342e113be",
+     "size": 88
+    }
+   ]
+  },
+  {
+   "id": "broken-throws",
+   "name": "Broken: throws on load",
+   "version": "1.0.0",
+   "type": "extension",
+   "description": "C5 test: throws an exception while loading. Must be disabled and reported; the app keeps working.",
+   "author": "Modulo tests",
+   "permissions": [
+    "ui"
+   ],
+   "network": [],
+   "baseUrl": "bundled:test-addons/broken-throws/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "2af8b0d05e6d72e6d219845e37d9d874a0e0709547f5f673b668c45ecebcd14a",
+     "size": 304
+    },
+    {
+     "path": "index.js",
+     "sha256": "bc8d14d09ca3539a7aefda0e1812f3db7fd49d9db70a58ca8480f1a1ec627498",
+     "size": 141
+    }
+   ]
+  },
+  {
+   "id": "queue-id-only",
+   "name": "Test: queue by id only",
+   "version": "1.0.0",
+   "type": "extension",
+   "description": "Regression test: adds a track with nothing but its id via Modulo.Queue.add. Modulo must fill title, artist and thumbnail after resolving.",
+   "author": "Modulo tests",
+   "permissions": [
+    "queue"
+   ],
+   "network": [],
+   "baseUrl": "bundled:test-addons/queue-id-only/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "94e3cd6406f12076790e8fa9e41d01b8785dfdeb3ceb131632301d0679416f3c",
+     "size": 347
+    },
+    {
+     "path": "index.js",
+     "sha256": "369a33301a76445552c40be686f806f55da15efb405ed666cd3ee566679cb586",
+     "size": 121
+    }
+   ]
+  },
+  {
+   "id": "trackend-probe",
+   "name": "Test: trackend probe",
+   "version": "1.0.0",
+   "type": "extension",
+   "description": "Acceptance test EXT2: stores the last 20 \"trackend\" events it receives, so the test can check that the host delivers them.",
+   "author": "Modulo tests",
+   "permissions": [
+    "player:read",
+    "storage"
+   ],
+   "network": [],
+   "baseUrl": "bundled:test-addons/trackend-probe/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "d439879659162310cf3cb7c0408cf9ff41e5874ee6d188cbcef5c5c6bc17e15b",
+     "size": 349
+    },
+    {
+     "path": "index.js",
+     "sha256": "414ed0af51eea17e4f474cb1521af4c96f8a647431f232e6edab96a924aed281",
+     "size": 516
+    }
+   ]
+  }
+ ]
+}

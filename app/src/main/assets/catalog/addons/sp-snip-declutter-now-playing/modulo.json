@@ -1,0 +1,15 @@
+{
+  "id": "sp-snip-declutter-now-playing",
+  "name": "Declutter Now Playing",
+  "version": "1.0.0",
+  "type": "snippet",
+  "description": "Spicetify Marketplace idea (MIT), rewritten for Modulo. Now Playing shows only artwork, title, seek bar and transport controls: hides the sleep/lyrics/queue row, the playback-method line and the lyrics card.",
+  "author": "Modulo (idea: Spicetify Marketplace contributors)",
+  "license": "MIT (idea and source credit, see snippet.css)",
+  "source": "https://github.com/spicetify/marketplace/blob/main/resources/snippets.json",
+  "main": "snippet.css",
+  "files": [
+    "modulo.json",
+    "snippet.css"
+  ]
+}

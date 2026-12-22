@@ -1,0 +1,15 @@
+{
+  "id": "sp-snip-centered-lyrics",
+  "name": "Centered lyrics",
+  "version": "1.0.1",
+  "type": "snippet",
+  "description": "Spicetify Marketplace idea (MIT), rewritten for Modulo. Centers lyrics text (synced and plain) in the lyrics card and the full-screen lyrics.",
+  "author": "Modulo (idea: Spicetify Marketplace contributors)",
+  "license": "MIT (idea and source credit, see snippet.css)",
+  "source": "https://github.com/spicetify/marketplace/blob/main/resources/snippets.json",
+  "main": "snippet.css",
+  "files": [
+    "modulo.json",
+    "snippet.css"
+  ]
+}

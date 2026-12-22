@@ -1,0 +1,1 @@
+{"id":"broken-throws","name":"Broken: throws on load","version":"1.0.0","type":"extension","description":"C5 test: throws an exception while loading. Must be disabled and reported; the app keeps working.","author":"Modulo tests","main":"index.js","files":["modulo.json","index.js"],"permissions":["ui"]}

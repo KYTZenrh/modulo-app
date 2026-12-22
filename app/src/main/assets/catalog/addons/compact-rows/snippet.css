@@ -1,0 +1,4 @@
+.item { padding: 4px 2px; gap: 10px; }
+.item .thumb { width: 36px; height: 36px; border-radius: 6px; }
+.item .t1 { font-size: 14px; }
+.item .t2 { font-size: 12px; }

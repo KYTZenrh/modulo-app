@@ -1,0 +1,1 @@
+{"id":"broken-manifest","name":"Broken: bad manifest","version":"1.0","type":"extension","main":"index.js","files":["modulo.json","index.js"],"permissions":["root-access"]}

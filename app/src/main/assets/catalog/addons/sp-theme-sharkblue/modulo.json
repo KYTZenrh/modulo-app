@@ -1,0 +1,30 @@
+{
+  "id": "sp-theme-sharkblue",
+  "name": "Spicetify SharkBlue",
+  "version": "1.0.0",
+  "type": "theme",
+  "description": "Spicetify theme \"SharkBlue\" by Mr Biscuit, colours only (1 scheme: Base). MIT. Source: https://github.com/spicetify/spicetify-themes/tree/main/SharkBlue",
+  "author": "Mr Biscuit (Spicetify theme), converted for Modulo",
+  "license": "MIT, Copyright (c) 2019 morpheusthewhite (spicetify-themes repository LICENSE)",
+  "source": "https://github.com/spicetify/spicetify-themes/tree/main/SharkBlue",
+  "main": "theme.css",
+  "files": [
+    "modulo.json",
+    "theme.css"
+  ],
+  "schemes": {
+    "Base": {
+      "--bg": "#303336",
+      "--bg-elev": "#242629",
+      "--bg-elev-2": "#36373a",
+      "--fg": "#ffffff",
+      "--fg-muted": "#c1c2c3",
+      "--accent": "#0573ff",
+      "--accent-fg": "#111111",
+      "--border": "#4d5052",
+      "--sp-player": "#242629",
+      "--sp-button-active": "#0573ff",
+      "--sp-button-active-fg": "#111111"
+    }
+  }
+}

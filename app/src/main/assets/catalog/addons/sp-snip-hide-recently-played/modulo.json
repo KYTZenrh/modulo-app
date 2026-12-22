@@ -1,0 +1,15 @@
+{
+  "id": "sp-snip-hide-recently-played",
+  "name": "Hide Recently played",
+  "version": "1.0.0",
+  "type": "snippet",
+  "description": "Spicetify Marketplace idea (MIT), rewritten for Modulo. Hides the \"Recently played\" shelf on Home. The same switch exists in Settings > Hide UI parts; this snippet does the same thing as an add-on.",
+  "author": "Modulo (idea: Spicetify Marketplace contributors)",
+  "license": "MIT (idea and source credit, see snippet.css)",
+  "source": "https://github.com/spicetify/marketplace/blob/main/resources/snippets.json",
+  "main": "snippet.css",
+  "files": [
+    "modulo.json",
+    "snippet.css"
+  ]
+}

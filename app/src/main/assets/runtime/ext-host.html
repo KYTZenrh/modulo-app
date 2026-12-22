@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Loaded in <iframe sandbox="allow-scripts"> (opaque origin: no storage, no access to the host page).
+       CSP (also sent as HTTP header): scripts only from /assets/runtime/ and blob: workers; no network. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://appassets.androidplatform.net/assets/runtime/ blob:; worker-src blob:; connect-src 'none'; img-src 'none'; style-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Modulo extension runtime</title>
+</head>
+<body>
+<script src="ext-host.js"></script>
+<script src="modulo-api.js"></script>
+</body>
+</html>

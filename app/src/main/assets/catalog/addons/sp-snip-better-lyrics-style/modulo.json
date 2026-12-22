@@ -1,0 +1,15 @@
+{
+  "id": "sp-snip-better-lyrics-style",
+  "name": "Focused lyrics",
+  "version": "1.0.1",
+  "type": "snippet",
+  "description": "Spicetify Marketplace idea (MIT), rewritten for Modulo. Lyrics: the current line is sharp and slightly larger, the others are softly blurred. Plain (unsynced) lyrics are left untouched.",
+  "author": "Modulo (idea: Spicetify Marketplace contributors)",
+  "license": "MIT (idea and source credit, see snippet.css)",
+  "source": "https://github.com/spicetify/marketplace/blob/main/resources/snippets.json",
+  "main": "snippet.css",
+  "files": [
+    "modulo.json",
+    "snippet.css"
+  ]
+}

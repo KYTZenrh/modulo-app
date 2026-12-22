@@ -1,0 +1,35 @@
+{
+  "id": "sp-theme-default",
+  "name": "Spicetify Default (Ocean)",
+  "version": "1.0.0",
+  "type": "theme",
+  "description": "Spicetify theme \"Default\" by Blacksuan19, colours only (1 scheme: Ocean). MIT. Source: https://github.com/spicetify/spicetify-themes/tree/main/Default",
+  "author": "Blacksuan19 (Spicetify theme), converted for Modulo",
+  "license": "MIT, Copyright (c) 2019 morpheusthewhite (spicetify-themes repository LICENSE)",
+  "source": "https://github.com/spicetify/spicetify-themes/tree/main/Default",
+  "main": "theme.css",
+  "files": [
+    "modulo.json",
+    "theme.css"
+  ],
+  "schemes": {
+    "Ocean": {
+      "--bg": "#0f111a",
+      "--bg-elev": "#1b1d25",
+      "--bg-elev-2": "#00010a",
+      "--fg": "#ffffff",
+      "--fg-muted": "#f1f1f1",
+      "--accent": "#ff4151",
+      "--accent-fg": "#111111",
+      "--border": "#31323a",
+      "--danger": "#ff4151",
+      "--shadow-art": "0 18px 40px rgba(15,17,26,.5)",
+      "--sp-selected-row": "#f1f1f1",
+      "--sp-button-disabled": "#434c5e",
+      "--sp-tab-active": "#ff4151",
+      "--sp-tab-active-fg": "#111111",
+      "--sp-button-active": "#f1f1f1",
+      "--sp-button-active-fg": "#111111"
+    }
+  }
+}

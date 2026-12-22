@@ -1,0 +1,8 @@
+/* Cover ambience: a soft glow in the artwork colour (--art, set by the host from the current track's
+   art) at the top of the app, fading into the normal background. If --art is not defined the gradient
+   is transparent and the background is unchanged. color-mix keeps the glow subtle (about 30 %). */
+body {
+  background:
+    radial-gradient(130% 55% at 50% 0%, color-mix(in srgb, var(--art, transparent) 30%, transparent) 0%, transparent 72%) fixed,
+    var(--bg, #121214) !important;
+}

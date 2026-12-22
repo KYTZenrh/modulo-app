@@ -1,0 +1,15 @@
+{
+  "id": "midnight-theme",
+  "name": "Midnight",
+  "version": "1.0.1",
+  "type": "theme",
+  "description": "Sample theme: glassy cards, bolder titles and three color schemes (Neon, Ember, Paper).",
+  "author": "Modulo",
+  "main": "theme.css",
+  "files": ["modulo.json", "theme.css"],
+  "schemes": {
+    "Neon": { "--bg": "#07070d", "--bg-elev": "#11111c", "--bg-elev-2": "#1b1b2b", "--fg": "#e9e8ff", "--fg-muted": "#8f8db5", "--accent": "#00e5ff", "--accent-fg": "#00141a", "--border": "#25253a" },
+    "Ember": { "--bg": "#120906", "--bg-elev": "#1d100b", "--bg-elev-2": "#2a1710", "--fg": "#ffe9df", "--fg-muted": "#c49a87", "--accent": "#ff7a3d", "--accent-fg": "#1d0a02", "--border": "#3a2117" },
+    "Paper": { "--bg": "#fbf8f1", "--bg-elev": "#ffffff", "--bg-elev-2": "#f0ebe0", "--fg": "#2b2620", "--fg-muted": "#7d7364", "--accent": "#b4532a", "--accent-fg": "#ffffff", "--border": "#e2dacb" }
+  }
+}

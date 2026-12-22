@@ -1,0 +1,29 @@
+{
+  "id": "lyrics",
+  "name": "Lyrics",
+  "version": "1.1.2",
+  "type": "app",
+  "description": "Synced lyrics from LRCLIB (lrclib.net, free and keyless). Follows the current track, highlights the current line, tap a line to jump there. Matching handles YouTube channel names (VEVO, - Topic, CamelCase) and falls back to a title-only search. Results are cached on the device.",
+  "author": "Modulo",
+  "main": "index.html",
+  "files": [
+    "modulo.json",
+    "index.html",
+    "match.js",
+    "app.js",
+    "style.css"
+  ],
+  "permissions": [
+    "player:read",
+    "player:control",
+    "network",
+    "storage"
+  ],
+  "network": [
+    "lrclib.net"
+  ],
+  "app": {
+    "title": "Lyrics",
+    "icon": "mic-vocal"
+  }
+}

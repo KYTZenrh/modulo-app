@@ -1,0 +1,15 @@
+{
+  "id": "sp-snip-pill-player",
+  "name": "Pill player",
+  "version": "1.0.0",
+  "type": "snippet",
+  "description": "Spicetify Marketplace idea (MIT), rewritten for Modulo. Turns the mini player into a translucent glass pill with a round thumbnail. Uses backdrop blur, which costs a little GPU while scrolling under it; disable the add-on if scrolling feels heavy.",
+  "author": "Modulo (idea: Spicetify Marketplace contributors)",
+  "license": "MIT (idea and source credit, see snippet.css)",
+  "source": "https://github.com/spicetify/marketplace/blob/main/resources/snippets.json",
+  "main": "snippet.css",
+  "files": [
+    "modulo.json",
+    "snippet.css"
+  ]
+}

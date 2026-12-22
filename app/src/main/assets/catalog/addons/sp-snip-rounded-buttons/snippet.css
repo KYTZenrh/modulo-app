@@ -1,0 +1,13 @@
+/* Rounded-square buttons (sp-snip-rounded-buttons)
+   Idea from Spicetify Marketplace snippet entry: "Rounded Buttons"
+   Source: https://github.com/spicetify/marketplace/blob/main/resources/snippets.json
+   The per-snippet contributor is not recorded in snippets.json. Marketplace repository: MIT License,
+   Copyright (c) 2021 CharlieS1103 + theRealPadster. The CSS below is written for Modulo's own selectors;
+   no Spotify-specific CSS is copied. Used under the MIT License: https://github.com/spicetify/marketplace/blob/main/LICENSE */
+.btn, .chip, .segmented, .segmented button { border-radius: 10px; }
+.icon-btn { border-radius: 12px; }
+.play-fab { border-radius: 16px; }
+.controls .play { border-radius: 22px; }
+.badge { border-radius: 7px; }
+.switch { border-radius: 8px; }
+.switch::after { border-radius: 5px; }

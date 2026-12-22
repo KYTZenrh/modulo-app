@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Also sent as an HTTP header by the native asset loader (WebContent.HOST_CSP). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com https://*.ytimg.com https://yt3.ggpht.com https://*.ggpht.com https://lh3.googleusercontent.com https://*.googleusercontent.com; font-src 'self' data:; connect-src 'none'; frame-src 'self'; worker-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Modulo</title>
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="lyrics/lyrics.css">
+  <link rel="stylesheet" href="wrapped.css">
+  <style id="mod-snippets"></style>
+  <style id="mod-theme"></style>
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <button class="back icon-btn hidden" id="back" aria-label="Back"><span class="ico" data-icon="chevron-left" data-size="26"></span></button>
+    <div class="title grow ellipsis" id="title">Modulo</div>
+    <div id="topbar-ext"></div>
+    <button class="icon-btn" id="open-search" aria-label="Search"><span class="ico" data-icon="search"></span></button>
+  </header>
+  <main id="view"></main>
+  <div id="mini" class="hidden" role="button" aria-label="Now playing">
+    <div class="thumb"></div>
+    <div class="grow"><div class="t1 ellipsis"></div><div class="t2 small muted ellipsis"></div></div>
+    <button class="icon-btn like" aria-label="Like" aria-pressed="false"><span class="ico" data-icon="heart"></span></button>
+    <button class="icon-btn toggle" aria-label="Play/pause"><span class="ico" data-icon="play" data-fill></span></button>
+    <div class="bar"><i></i></div>
+  </div>
+  <nav class="nav">
+    <button data-nav="home"><span class="ico" data-icon="house"></span><span class="lbl">Home</span></button>
+    <button data-nav="search"><span class="ico" data-icon="search"></span><span class="lbl">Search</span></button>
+    <button data-nav="library"><span class="ico" data-icon="library"></span><span class="lbl">Library</span></button>
+    <button data-nav="apps"><span class="ico" data-icon="layout-grid"></span><span class="lbl">Apps</span></button>
+    <button data-nav="settings"><span class="ico" data-icon="settings"></span><span class="lbl">Settings</span></button>
+  </nav>
+</div>
+<section id="np" aria-label="Now playing"></section>
+<div id="toasts"></div>
+<div id="ext-runtimes"></div>
+<script src="icons.js"></script>
+<script src="names.js"></script>
+<script src="ui.js"></script>
+<script src="bridge.js"></script>
+<script src="theme.js"></script>
+<script src="addons.js"></script>
+<script src="views.js"></script>
+<script src="settings-views.js"></script>
+<script src="lyrics/vendor/js-yaml.min.js"></script>
+<script src="lyrics/match.js"></script>
+<script src="lyrics/lyrics-core.js"></script>
+<script src="lyrics/lyrics-service.js"></script>
+<script src="lyrics/lyrics-view.js"></script>
+<script src="wrapped.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

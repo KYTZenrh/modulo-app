@@ -1,0 +1,15 @@
+{
+  "id": "sp-snip-rotating-cover-art",
+  "name": "Rotating cover art",
+  "version": "1.0.0",
+  "type": "snippet",
+  "description": "Spicetify Marketplace idea (MIT), rewritten for Modulo. Circular Now Playing cover that rotates (10 s per turn) while Now Playing is open. Modulo does not tell the page whether playback is paused, so it also turns while paused. Respects the reduced-motion setting.",
+  "author": "Modulo (idea: Spicetify Marketplace contributors)",
+  "license": "MIT (idea and source credit, see snippet.css)",
+  "source": "https://github.com/spicetify/marketplace/blob/main/resources/snippets.json",
+  "main": "snippet.css",
+  "files": [
+    "modulo.json",
+    "snippet.css"
+  ]
+}

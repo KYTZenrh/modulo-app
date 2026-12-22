@@ -1,0 +1,15 @@
+{
+  "id": "sp-snip-spinning-cd-art",
+  "name": "Spinning CD cover",
+  "version": "1.0.0",
+  "type": "snippet",
+  "description": "Spicetify Marketplace idea (MIT), rewritten for Modulo. Now Playing cover becomes a slowly spinning CD with a centre hole and grooves (one turn per 90 s; the original uses 360 s, shortened so the motion is visible). Spins while paused too. Respects reduced motion.",
+  "author": "Modulo (idea: Spicetify Marketplace contributors)",
+  "license": "MIT (idea and source credit, see snippet.css)",
+  "source": "https://github.com/spicetify/marketplace/blob/main/resources/snippets.json",
+  "main": "snippet.css",
+  "files": [
+    "modulo.json",
+    "snippet.css"
+  ]
+}

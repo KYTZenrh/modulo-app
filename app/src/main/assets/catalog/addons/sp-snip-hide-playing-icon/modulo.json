@@ -1,0 +1,15 @@
+{
+  "id": "sp-snip-hide-playing-icon",
+  "name": "Hide playing animation icon",
+  "version": "1.0.0",
+  "type": "snippet",
+  "description": "Spicetify Marketplace idea (MIT), rewritten for Modulo. Hides the little equalizer icon on the currently playing row (the row title still turns accent-coloured, and ranked rows keep their number).",
+  "author": "Modulo (idea: Spicetify Marketplace contributors)",
+  "license": "MIT (idea and source credit, see snippet.css)",
+  "source": "https://github.com/spicetify/marketplace/blob/main/resources/snippets.json",
+  "main": "snippet.css",
+  "files": [
+    "modulo.json",
+    "snippet.css"
+  ]
+}

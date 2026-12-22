@@ -1,0 +1,11 @@
+{
+  "id": "trashbin",
+  "name": "Trash bin",
+  "version": "1.0.0",
+  "type": "extension",
+  "description": "Inspired by Spicetify's Trashbin extension (written from scratch for Modulo, no Spicetify code). Adds \"Trash this song\", \"Trash this artist\" and \"Untrash this song / artist\" to every track's menu. Trashed songs, and songs by trashed artists, are kept out of the queue, also by autoplay. The top-bar button shows what is in the trash bin. The list stays on this device.",
+  "author": "Modulo",
+  "main": "index.js",
+  "files": ["modulo.json", "index.js"],
+  "permissions": ["player:read", "player:control", "ui", "storage"]
+}

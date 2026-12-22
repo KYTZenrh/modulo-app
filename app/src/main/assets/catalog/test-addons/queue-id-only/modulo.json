@@ -1,0 +1,1 @@
+{"id":"queue-id-only","name":"Test: queue by id only","version":"1.0.0","type":"extension","description":"Regression test: adds a track with nothing but its id via Modulo.Queue.add. Modulo must fill title, artist and thumbnail after resolving.","author":"Modulo tests","main":"index.js","files":["modulo.json","index.js"],"permissions":["queue"]}

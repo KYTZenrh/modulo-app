@@ -1,0 +1,39 @@
+/* The app cannot read the host's CSS, so it defines its own tokens: dark by default, light when the
+   system prefers it. */
+:root {
+  --bg: #121214; --bg-elev: #1c1c1f; --fg: #f4f4f5; --fg-muted: #a1a1aa; --border: #2a2a2e;
+  --accent: #e8704f; --bar: rgba(232, 112, 79, .22);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root { --bg: #fafafa; --bg-elev: #ffffff; --fg: #111113; --fg-muted: #5f5f68; --border: #e4e4e7;
+    --accent: #c2452a; --bar: rgba(194, 69, 42, .14); color-scheme: light; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+header { padding: 16px 16px 0; position: sticky; top: 0; background: var(--bg); z-index: 1; }
+.head-row { display: flex; align-items: center; justify-content: space-between; }
+h1 { font-size: 22px; margin: 0; letter-spacing: -.01em; }
+#refresh { background: none; border: 0; color: var(--fg-muted); padding: 8px; border-radius: 50%; cursor: pointer; }
+#refresh:active { background: var(--bg-elev); }
+.summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0; }
+.stat { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; min-width: 0; }
+.stat b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--fg-muted); font-size: 12px; }
+nav { display: flex; gap: 6px; border-bottom: 1px solid var(--border); }
+nav button { background: none; border: 0; color: var(--fg-muted); font: inherit; font-weight: 600; padding: 10px 8px; cursor: pointer; border-bottom: 2px solid transparent; }
+nav button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); }
+main { padding: 6px 16px 56px; }
+.row { position: relative; display: flex; align-items: center; gap: 12px; padding: 8px 6px; border-radius: 8px; overflow: hidden; }
+.row .bar { position: absolute; inset: 0 auto 0 0; background: var(--bar); border-radius: 8px; z-index: 0; }
+.row > :not(.bar) { position: relative; z-index: 1; }
+.rank { width: 22px; text-align: right; color: var(--fg-muted); font-variant-numeric: tabular-nums; font-size: 13px; flex: none; }
+.thumb { width: 44px; height: 44px; border-radius: 6px; object-fit: cover; background: var(--bg-elev); flex: none; }
+.thumb.round { border-radius: 50%; }
+.ph { display: flex; align-items: center; justify-content: center; color: var(--fg-muted); font-weight: 700; }
+.meta { flex: 1; min-width: 0; }
+.t1 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+.t2 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--fg-muted); font-size: 13px; }
+.count { color: var(--fg-muted); font-size: 13px; font-variant-numeric: tabular-nums; flex: none; }
+.state { color: var(--fg-muted); padding: 24px 0; text-align: center; }
+footer { position: fixed; bottom: 0; left: 0; right: 0; padding: 8px 16px; font-size: 11px; color: var(--fg-muted); background: var(--bg); border-top: 1px solid var(--border); }

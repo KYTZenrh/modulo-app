@@ -1,0 +1,35 @@
+{
+  "id": "sp-theme-nightlight",
+  "name": "Spicetify Nightlight",
+  "version": "1.0.0",
+  "type": "theme",
+  "description": "Spicetify theme \"Nightlight\" by iTenerai (README credit), colours only (1 scheme: Nightlight Colors). MIT. Source: https://github.com/spicetify/spicetify-themes/tree/main/Nightlight",
+  "author": "iTenerai (README credit) (Spicetify theme), converted for Modulo",
+  "license": "MIT, Copyright (c) 2019 morpheusthewhite (spicetify-themes repository LICENSE)",
+  "source": "https://github.com/spicetify/spicetify-themes/tree/main/Nightlight",
+  "main": "theme.css",
+  "files": [
+    "modulo.json",
+    "theme.css"
+  ],
+  "schemes": {
+    "Nightlight Colors": {
+      "--bg": "#1c1622",
+      "--bg-elev": "#241c2c",
+      "--bg-elev-2": "#362e3d",
+      "--fg": "#ffffff",
+      "--fg-muted": "#f1f1f1",
+      "--accent": "#ae1adb",
+      "--accent-fg": "#ffffff",
+      "--border": "#4f1763",
+      "--danger": "#ff4151",
+      "--shadow-art": "0 18px 40px rgba(36,28,44,.5)",
+      "--sp-player": "#241c2c",
+      "--sp-selected-row": "#f1f1f1",
+      "--sp-button-active": "#ae1adb",
+      "--sp-button-active-fg": "#ffffff",
+      "--sp-notification": "#ae1adb",
+      "--sp-notification-fg": "#ffffff"
+    }
+  }
+}

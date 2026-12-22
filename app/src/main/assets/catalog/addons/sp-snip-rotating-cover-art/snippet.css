@@ -1,0 +1,11 @@
+/* Rotating cover art (sp-snip-rotating-cover-art)
+   Idea from Spicetify Marketplace snippet entry: "Rotating Cover Art"
+   Source: https://github.com/spicetify/marketplace/blob/main/resources/snippets.json
+   The per-snippet contributor is not recorded in snippets.json. Marketplace repository: MIT License,
+   Copyright (c) 2021 CharlieS1103 + theRealPadster. The CSS below is written for Modulo's own selectors;
+   no Spotify-specific CSS is copied. Used under the MIT License: https://github.com/spicetify/marketplace/blob/main/LICENSE */
+@keyframes sp-rotate { to { transform: rotate(360deg); } }
+#np .art { border-radius: 50%; box-shadow: none; filter: drop-shadow(0 9px 9px rgba(0, 0, 0, .27)); animation: sp-rotate 10s linear infinite; }
+#np .art > img { border-radius: 50%; }
+#np:not(.open) .art { animation: none; }
+@media (prefers-reduced-motion: reduce) { #np .art { animation: none; } }

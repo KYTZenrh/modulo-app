@@ -1,0 +1,10 @@
+{
+  "id": "cover-ambience",
+  "name": "Cover ambience",
+  "version": "1.0.0",
+  "type": "snippet",
+  "description": "Inspired by Spicetify's cover-ambience snippets (written from scratch for Modulo). A soft glow in the current artwork's colour behind the app. Uses the host's --art colour; without it the background stays unchanged.",
+  "author": "Modulo",
+  "main": "snippet.css",
+  "files": ["modulo.json", "snippet.css"]
+}

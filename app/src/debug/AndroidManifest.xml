@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug builds only: adb test automation, and plain http to a test server on this PC. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:usesCleartextTraffic="true">
+        <!-- DUMP is held only by shell/system, so other apps cannot trigger it. -->
+        <receiver
+            android:name=".debug.DebugReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="dev.modulo.debug.PLAY" />
+                <action android:name="dev.modulo.debug.HARNESS" />
+                <action android:name="dev.modulo.debug.EXPIRE" />
+                <action android:name="dev.modulo.debug.STATE" />
+                <action android:name="dev.modulo.debug.SETTING" />
+                <action android:name="dev.modulo.debug.EVAL" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

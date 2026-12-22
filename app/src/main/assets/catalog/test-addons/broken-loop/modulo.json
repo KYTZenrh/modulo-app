@@ -1,0 +1,1 @@
+{"id":"broken-loop","name":"Broken: infinite loop","version":"1.0.0","type":"extension","description":"C5 test: spins forever after loading. Must be terminated, disabled and reported without freezing the UI or playback.","author":"Modulo tests","main":"index.js","files":["modulo.json","index.js"],"permissions":["ui"]}

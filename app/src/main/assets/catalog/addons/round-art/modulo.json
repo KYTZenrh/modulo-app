@@ -1,0 +1,10 @@
+{
+  "id": "round-art",
+  "name": "Round artwork",
+  "version": "1.0.0",
+  "type": "snippet",
+  "description": "Circular artwork everywhere, like a record.",
+  "author": "Modulo",
+  "main": "snippet.css",
+  "files": ["modulo.json", "snippet.css"]
+}

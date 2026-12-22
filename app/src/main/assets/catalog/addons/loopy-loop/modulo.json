@@ -1,0 +1,11 @@
+{
+  "id": "loopy-loop",
+  "name": "A-B loop",
+  "version": "1.0.0",
+  "type": "extension",
+  "description": "Inspired by Spicetify's Loopy Loop extension (written from scratch for Modulo). Repeat part of a song, e.g. to practise it: tap the top-bar button once to set the start (A), again to set the end (B) and start looping, a third time to clear. Accuracy: progress updates arrive about once a second, so the jump back from B is accurate to about a second. Changing the track clears the loop.",
+  "author": "Modulo",
+  "main": "index.js",
+  "files": ["modulo.json", "index.js"],
+  "permissions": ["player:read", "player:control", "ui"]
+}

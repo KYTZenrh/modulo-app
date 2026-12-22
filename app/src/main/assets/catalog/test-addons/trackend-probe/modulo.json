@@ -1,0 +1,1 @@
+{"id":"trackend-probe","name":"Test: trackend probe","version":"1.0.0","type":"extension","description":"Acceptance test EXT2: stores the last 20 \"trackend\" events it receives, so the test can check that the host delivers them.","author":"Modulo tests","main":"index.js","files":["modulo.json","index.js"],"permissions":["player:read","storage"]}

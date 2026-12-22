@@ -1,0 +1,7 @@
+/* No header gradient (sp-snip-no-top-gradient)
+   Idea from Spicetify Marketplace snippet entry: "Remove Top gradient"
+   Source: https://github.com/spicetify/marketplace/blob/main/resources/snippets.json
+   The per-snippet contributor is not recorded in snippets.json. Marketplace repository: MIT License,
+   Copyright (c) 2021 CharlieS1103 + theRealPadster. The CSS below is written for Modulo's own selectors;
+   no Spotify-specific CSS is copied. Used under the MIT License: https://github.com/spicetify/marketplace/blob/main/LICENSE */
+.header { background: none; }

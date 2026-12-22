@@ -1,0 +1,10 @@
+/* Pill player (sp-snip-pill-player)
+   Idea from Spicetify Marketplace snippet entry: "Pill Player and Rounded UI"
+   Source: https://github.com/spicetify/marketplace/blob/main/resources/snippets.json
+   The per-snippet contributor is not recorded in snippets.json. Marketplace repository: MIT License,
+   Copyright (c) 2021 CharlieS1103 + theRealPadster. The CSS below is written for Modulo's own selectors;
+   no Spotify-specific CSS is copied. Used under the MIT License: https://github.com/spicetify/marketplace/blob/main/LICENSE */
+#mini { border-radius: 999px; padding: 0 6px 0 8px; background: color-mix(in srgb, var(--art-tint) 55%, transparent); border: 1px solid color-mix(in srgb, var(--fg) 12%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 10px 30px rgba(0, 0, 0, .4); }
+#mini .thumb, #mini .thumb > img { border-radius: 50%; }
+#mini .bar { left: 30px; right: 30px; }

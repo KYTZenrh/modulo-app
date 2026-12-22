@@ -1,0 +1,15 @@
+{
+  "id": "sp-snip-rounded-buttons",
+  "name": "Rounded-square buttons",
+  "version": "1.0.0",
+  "type": "snippet",
+  "description": "Spicetify Marketplace idea (MIT), rewritten for Modulo. Buttons, chips, switches and toggle groups get rounded-square corners instead of Modulo's pills and circles.",
+  "author": "Modulo (idea: Spicetify Marketplace contributors)",
+  "license": "MIT (idea and source credit, see snippet.css)",
+  "source": "https://github.com/spicetify/marketplace/blob/main/resources/snippets.json",
+  "main": "snippet.css",
+  "files": [
+    "modulo.json",
+    "snippet.css"
+  ]
+}

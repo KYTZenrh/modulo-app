@@ -1,0 +1,30 @@
+{
+  "id": "sp-theme-blossom",
+  "name": "Spicetify Blossom",
+  "version": "1.0.0",
+  "type": "theme",
+  "description": "Spicetify theme \"Blossom\" by Robatortas, colours only (1 scheme: dark). Permissive licence. Source: https://github.com/spicetify/spicetify-themes/tree/main/Blossom",
+  "author": "Robatortas (Spicetify theme), converted for Modulo",
+  "license": "Blossom/LICENSE: \"Use it as you wish, have fun listening to music.\" (permissive, no formal licence text); repository MIT also applies: Copyright (c) 2019 morpheusthewhite (spicetify-themes repository LICENSE)",
+  "source": "https://github.com/spicetify/spicetify-themes/tree/main/Blossom",
+  "main": "theme.css",
+  "files": [
+    "modulo.json",
+    "theme.css"
+  ],
+  "schemes": {
+    "dark": {
+      "--bg": "#1e2226",
+      "--bg-elev": "#292d31",
+      "--bg-elev-2": "#3a3e41",
+      "--fg": "#ffffff",
+      "--fg-muted": "#aaaaaa",
+      "--accent": "#6d80a3",
+      "--accent-fg": "#111111",
+      "--border": "#3e4144",
+      "--sp-player": "#282e33",
+      "--sp-button-active": "#6d80a3",
+      "--sp-button-active-fg": "#111111"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+/* Dark lyrics (sp-snip-dark-lyrics)
+   Idea from Spicetify Marketplace snippet entry: "Dark Lyrics"
+   Source: https://github.com/spicetify/marketplace/blob/main/resources/snippets.json
+   The per-snippet contributor is not recorded in snippets.json. Marketplace repository: MIT License,
+   Copyright (c) 2021 CharlieS1103 + theRealPadster. The CSS below is written for Modulo's own selectors;
+   no Spotify-specific CSS is copied. Used under the MIT License: https://github.com/spicetify/marketplace/blob/main/LICENSE */
+#np-lyrics, #np-lyrics.full { --fg: #f4f4f5; --fg-muted: #a1a1aa; --border: #3a3a3f; background: linear-gradient(315deg, var(--art-tint, #1c1c1f), #000); }
+#np-lyrics .lyrics { --lyr-on: #fff; --lyr-off: #424242; }
+#np-lyrics .lyrics-line.past { color: #5c5c62; }
+#np-lyrics .lyrics-line.active { color: #fff; }

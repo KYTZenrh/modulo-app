@@ -1,0 +1,7 @@
+/* Smaller Now Playing art (sp-snip-smaller-np-art)
+   Idea from Spicetify Marketplace snippet entry: "Smaller right sidebar cover art"
+   Source: https://github.com/spicetify/marketplace/blob/main/resources/snippets.json
+   The per-snippet contributor is not recorded in snippets.json. Marketplace repository: MIT License,
+   Copyright (c) 2021 CharlieS1103 + theRealPadster. The CSS below is written for Modulo's own selectors;
+   no Spotify-specific CSS is copied. Used under the MIT License: https://github.com/spicetify/marketplace/blob/main/LICENSE */
+#np .art { width: min(60%, calc(100vh - 390px)); min-width: 150px; margin: 10px auto 18px; }

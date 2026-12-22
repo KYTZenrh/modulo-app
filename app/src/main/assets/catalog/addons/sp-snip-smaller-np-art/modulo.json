@@ -1,0 +1,15 @@
+{
+  "id": "sp-snip-smaller-np-art",
+  "name": "Smaller Now Playing art",
+  "version": "1.0.0",
+  "type": "snippet",
+  "description": "Spicetify Marketplace idea (MIT), rewritten for Modulo. Shrinks the Now Playing cover to about 60 % width so more of the controls and lyrics fit on screen.",
+  "author": "Modulo (idea: Spicetify Marketplace contributors)",
+  "license": "MIT (idea and source credit, see snippet.css)",
+  "source": "https://github.com/spicetify/marketplace/blob/main/resources/snippets.json",
+  "main": "snippet.css",
+  "files": [
+    "modulo.json",
+    "snippet.css"
+  ]
+}

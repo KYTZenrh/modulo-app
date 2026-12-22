@@ -1,0 +1,11 @@
+{
+  "id": "playback-speed",
+  "name": "Playback speed",
+  "version": "1.0.0",
+  "type": "extension",
+  "description": "Playback-speed control, one of the ideas from Modulo's Spicetify add-on study (written from scratch for Modulo). A top-bar button (its label shows the current speed); each tap cycles 1.0x, 1.25x, 1.5x, 0.75x and back to 1.0x. The pitch changes with the speed.",
+  "author": "Modulo",
+  "main": "index.js",
+  "files": ["modulo.json", "index.js"],
+  "permissions": ["player:read", "player:control", "ui"]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "sleep-timer",
+  "name": "Sleep timer button",
+  "version": "1.0.1",
+  "type": "extension",
+  "description": "Bundled example: a moon top-bar button that cycles 15 / 30 / 60 minutes / off and pauses playback when the time is up.",
+  "author": "Modulo",
+  "main": "index.js",
+  "files": ["modulo.json", "index.js"],
+  "permissions": ["player:control", "ui"]
+}

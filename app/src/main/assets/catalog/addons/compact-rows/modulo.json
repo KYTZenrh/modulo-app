@@ -1,0 +1,10 @@
+{
+  "id": "compact-rows",
+  "name": "Compact rows",
+  "version": "1.0.0",
+  "type": "snippet",
+  "description": "Smaller track rows and thumbnails so more fits on screen.",
+  "author": "Modulo",
+  "main": "snippet.css",
+  "files": ["modulo.json", "snippet.css"]
+}

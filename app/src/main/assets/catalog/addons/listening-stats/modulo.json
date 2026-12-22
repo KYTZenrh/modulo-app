@@ -1,0 +1,12 @@
+{
+  "id": "listening-stats",
+  "name": "Listening stats",
+  "version": "1.0.0",
+  "type": "app",
+  "description": "Inspired by Spicetify's Stats app (written from scratch for Modulo). Your top tracks and top artists, ranked by how often you started them and how recently, plus your recent plays. Uses only the play history stored on this device (the last 200 different tracks); nothing leaves the phone.",
+  "author": "Modulo",
+  "main": "index.html",
+  "files": ["modulo.json", "index.html", "app.js", "style.css"],
+  "permissions": ["library:read"],
+  "app": { "title": "Stats", "icon": "activity" }
+}

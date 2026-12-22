@@ -1,0 +1,11 @@
+{
+  "id": "now-playing-toast",
+  "name": "Now-playing toast",
+  "version": "1.0.1",
+  "type": "extension",
+  "description": "Sample extension: shows a toast on every track change, adds a top-bar button that says what is playing, and counts plays in its own storage.",
+  "author": "Modulo",
+  "main": "index.js",
+  "files": ["modulo.json", "index.js"],
+  "permissions": ["player:read", "ui", "storage"]
+}

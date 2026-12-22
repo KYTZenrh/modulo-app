@@ -1,0 +1,8 @@
+/* Hide playing animation icon (sp-snip-hide-playing-icon)
+   Idea from Spicetify Marketplace snippet entry: "Hide playing gif"
+   Source: https://github.com/spicetify/marketplace/blob/main/resources/snippets.json
+   The per-snippet contributor is not recorded in snippets.json. Marketplace repository: MIT License,
+   Copyright (c) 2021 CharlieS1103 + theRealPadster. The CSS below is written for Modulo's own selectors;
+   no Spotify-specific CSS is copied. Used under the MIT License: https://github.com/spicetify/marketplace/blob/main/LICENSE */
+.item .eq, .item.playing .eq { display: none; }
+.item.playing .rank { display: block; }

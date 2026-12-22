@@ -1,0 +1,12 @@
+/* Pretty lyrics (sp-snip-pretty-lyrics)
+   Idea from Spicetify Marketplace snippet entry: "Pretty Lyrics"
+   Source: https://github.com/spicetify/marketplace/blob/main/resources/snippets.json
+   The per-snippet contributor is not recorded in snippets.json. Marketplace repository: MIT License,
+   Copyright (c) 2021 CharlieS1103 + theRealPadster. The CSS below is written for Modulo's own selectors;
+   no Spotify-specific CSS is copied. Used under the MIT License: https://github.com/spicetify/marketplace/blob/main/LICENSE */
+#np-lyrics { background: transparent; padding-left: 0; padding-right: 0; }
+#np-lyrics.full { background: var(--bg); padding-left: 24px; padding-right: 24px; }
+#np-lyrics .lyrics { --lyr-off: color-mix(in srgb, var(--fg) 30%, transparent); }
+#np-lyrics .lyrics-line.past { color: color-mix(in srgb, var(--fg) 30%, transparent); }
+#np-lyrics .lyrics-line.active { color: var(--fg); }
+#np-lyrics .lyrics-credit { color: color-mix(in srgb, var(--fg) 70%, transparent); }

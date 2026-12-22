@@ -1,0 +1,36 @@
+{
+  "_comment": "Shared test vectors for display-name cleanup. Used by both source-api (Kotlin ArtistNames) and the web UI (names.js). Fields: artist, title -> expected display artist (null = show none).",
+  "display": [
+    { "artist": "LuisFonsiVEVO", "title": "Luis Fonsi - Despacito ft. Daddy Yankee", "expect": "Luis Fonsi" },
+    { "artist": "LuisFonsiVEVO", "title": "Despacito", "expect": "Luis Fonsi" },
+    { "artist": "OneRepublicVEVO", "title": "OneRepublic - Counting Stars", "expect": "OneRepublic" },
+    { "artist": "OneRepublic", "title": "Counting Stars", "expect": "OneRepublic" },
+    { "artist": "Queen - Topic", "title": "Bohemian Rhapsody", "expect": "Queen" },
+    { "artist": "Queen Official", "title": "Queen – Bohemian Rhapsody (Official Video Remastered)", "expect": "Queen" },
+    { "artist": "BadBunnyOficial", "title": "Tití Me Preguntó", "expect": "Bad Bunny" },
+    { "artist": "deadmau5", "title": "Strobe", "expect": "deadmau5" },
+    { "artist": "MØ", "title": "Final Song", "expect": "MØ" },
+    { "artist": "will.i.am", "title": "Scream & Shout", "expect": "will.i.am" },
+    { "artist": "AC/DC", "title": "Thunderstruck", "expect": "AC/DC" },
+    { "artist": "Official HIGE DANDism", "title": "Pretender", "expect": "Official HIGE DANDism" },
+    { "artist": "T-Series", "title": "Tum Hi Ho | Aashiqui 2 | Arijit Singh", "expect": "T-Series" },
+    { "artist": "4 Apr 2013", "title": "Tum Hi Ho", "expect": null },
+    { "artist": "17 Jul 2022", "title": "Kesariya", "expect": null },
+    { "artist": "Jul 17, 2022", "title": "x", "expect": null },
+    { "artist": "2022-07-17", "title": "x", "expect": null },
+    { "artist": "3 years ago", "title": "x", "expect": null },
+    { "artist": "", "title": "x", "expect": null },
+    { "artist": null, "title": "x", "expect": null }
+  ],
+  "dateLike": [
+    { "value": "4 Apr 2013", "expect": true },
+    { "value": "17 Jul. 2022", "expect": true },
+    { "value": "Jul 17, 2022", "expect": true },
+    { "value": "2022-07-17", "expect": true },
+    { "value": "3 years ago", "expect": true },
+    { "value": "Arijit Singh", "expect": false },
+    { "value": "Blink-182", "expect": false },
+    { "value": "Maroon 5", "expect": false },
+    { "value": "21 Savage", "expect": false }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "network-probe",
+  "name": "Network probe (no permission)",
+  "version": "1.0.0",
+  "type": "extension",
+  "description": "Test extension WITHOUT network permission (acceptance C2). Tries direct fetch, WebSocket and Modulo.Net.fetch; all must be blocked. Results appear as toasts and in its storage.",
+  "author": "Modulo",
+  "main": "index.js",
+  "files": ["modulo.json", "index.js"],
+  "permissions": ["ui", "storage"]
+}

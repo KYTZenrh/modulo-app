@@ -1,0 +1,11 @@
+{
+  "id": "playlist-check",
+  "name": "Playlists containing this",
+  "version": "1.0.0",
+  "type": "extension",
+  "description": "Inspired by Spicetify's \"which playlists contain this song\" extensions (written from scratch for Modulo). Adds \"Which playlists contain this?\" to every track's menu and lists your local playlists that include the track, and whether it is a liked song.",
+  "author": "Modulo",
+  "main": "index.js",
+  "files": ["modulo.json", "index.js"],
+  "permissions": ["library:read", "ui"]
+}

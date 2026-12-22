@@ -1,0 +1,11 @@
+body { margin: 0; font-family: system-ui, sans-serif; background: #15151d; color: #ececf4; }
+header { padding: 14px 16px 6px; }
+#title { font-weight: 700; font-size: 18px; }
+#sub { color: #9a9ab0; font-size: 13px; margin-top: 2px; }
+main { padding: 8px 16px 40px; }
+.line { font-size: 20px; line-height: 1.35; margin: 10px 0; color: #6f6f86; transition: color .2s, transform .2s; cursor: pointer; }
+.line.past { color: #a3a3b8; }
+.line.now { color: #ffffff; transform: scale(1.03); transform-origin: left; font-weight: 700; }
+.plain { white-space: pre-wrap; font-size: 17px; line-height: 1.5; color: #d8d8e6; }
+.state { color: #9a9ab0; }
+footer { position: fixed; bottom: 0; left: 0; right: 0; padding: 6px 16px; font-size: 11px; color: #77778d; background: #15151d; }
