@@ -163,9 +163,9 @@ def c2():
 def c3():
     # Self-contained: start a track with full metadata (no dependency on C2 leaving one playing).
     call("player.playTracks", {"tracks": [{"kind": "TRACK", "id": "kJQP7kiw5Fk", "title": "Despacito", "artist": "Luis Fonsi", "durationMs": 282000}]})
-    install(BUNDLED, "lyrics")
+    install(TESTS, "lyrics")
     nav = wait(lambda: js("Addons.apps().some(a=>a.id==='lyrics')"), 10)
-    check("C3 custom app appears in navigation (Apps)", nav)
+    check("C3 custom app is installed and can be opened", nav)
     js("(App.go('app',{id:'lyrics'}), 1)")
     frame = wait(lambda: js("(()=>{const f=document.querySelector('iframe.custom-app'); return f ? f.getAttribute('sandbox')+'|'+f.src : null})()"), 10)
     check("C3 custom app opens in a sandboxed iframe", frame and frame.startswith("allow-scripts|"), frame)
@@ -183,7 +183,7 @@ def c4():
     check("C4 uninstall removes files", before and ("No such file" in gone or gone == ""), f"before='{before[:60]}' after='{gone[:60]}'")
     data = adb("shell", "run-as", "dev.modulo.app", "ls", "files/modulo/addon-data", check=False)
     check("C4 uninstall removes its stored data", "lyrics.json" not in data, data.strip()[:120])
-    check("C4 uninstalled app leaves navigation", wait(lambda: js("!Addons.apps().some(a=>a.id==='lyrics')"), 5))
+    check("C4 uninstalled app can no longer be opened", wait(lambda: js("!Addons.apps().some(a=>a.id==='lyrics')"), 5))
     call("addons.uninstall", {"id": "now-playing-toast"})
     check("C4 uninstalled extension's UI hooks are removed", wait(lambda: js("!document.querySelector('#topbar-ext button[data-addon=\"now-playing-toast\"]')"), 8))
     base_ok = call("addons.restoreDefaults") is None
@@ -323,7 +323,7 @@ def lyr():
     """Regression (Despacito): id-only track -> filled VEVO artist must still find synced lyrics."""
     vid = "kJQP7kiw5Fk"
     call("addons.restoreDefaults"); call("player.clear")
-    install(BUNDLED, "lyrics")
+    install(TESTS, "lyrics")
     js("(App.go('app',{id:'lyrics'}), 1)")
     time.sleep(2)
     call("player.playTracks", {"tracks": [{"kind": "TRACK", "id": vid}]})
@@ -499,15 +499,7 @@ def ext2():
     passed = wait(lambda: (lambda p: p if p > b_ms + 2500 else None)(player_pos()[0]), 25)
     check("EXT2 loopy-loop clears on the third tap", passed, f"B~{b_ms} pos={passed}")
 
-    # --- listening-stats app + cover-ambience snippet ---
-    install(BUNDLED, "listening-stats")
-    js("(App.go('app',{id:'listening-stats'}), 1)")
-    frame = wait(lambda: js("(()=>{const f=document.querySelector('iframe.custom-app'); return f ? f.getAttribute('sandbox')+'|'+f.src : null})()"), 10)
-    check("EXT2 listening-stats opens in iframe.custom-app", frame and frame.startswith("allow-scripts|") and "/app/listening-stats/" in frame, frame)
-    time.sleep(4)
-    st = next((x for x in call("addons.list") if x["id"] == "listening-stats"), {})
-    check("EXT2 listening-stats keeps running (reads history without being disabled)", st.get("enabled") and not st.get("error"), st.get("error"))
-    js("(App.go('home'), 1)")
+    # --- cover-ambience snippet ---
     install(BUNDLED, "cover-ambience")
     snip = wait(lambda: js("document.getElementById('mod-snippets').textContent.includes('--art')"), 10)
     check("EXT2 cover-ambience snippet applies", snip)

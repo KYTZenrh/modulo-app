@@ -84,7 +84,7 @@ mid-track is repaired inside the data source at the same byte position. See [doc
 | `theme` | CSS + named color schemes | host page `<style>` (CSS only) |
 | `snippet` | one CSS file, toggled individually | host page `<style>` (CSS only) |
 | `extension` | JavaScript with access to the Modulo API | a Web Worker inside a sandboxed iframe |
-| `app` | a page (HTML/JS/CSS) shown in the "Apps" tab | a sandboxed iframe |
+| `app` | a page (HTML/JS/CSS) opened from *Settings › Installed add-ons* | a sandboxed iframe |
 
 ## Manifest schema (`modulo.json`)
 
@@ -208,7 +208,7 @@ An `app` add-on's `main` HTML page is loaded from `https://appassets.androidplat
 in `<iframe sandbox="allow-scripts">`; it may reference its own files relatively
 (`<script src="app.js">`, `<link href="style.css">`). The Modulo API is injected automatically before
 your scripts. Inline scripts are allowed inside the app; images may come from YouTube image hosts or
-`data:` URLs. The app appears under **Apps** with `app.title` / `app.icon`.
+`data:` URLs. Open it from *Settings › Installed add-ons*; `app.title` is the page title.
 
 ## Theme format
 
@@ -299,8 +299,7 @@ the security model. Converting `color.ini` color schemes is practical; `user.css
 
 Instead, the most useful Spicetify ideas are **re-created as Modulo add-ons** (bundled catalog, no
 Spicetify code): Trash bin (`trashbin`), A-B loop (`loopy-loop`), Playback speed (`playback-speed`),
-Queue tools (`queue-tools`), Playlists containing this (`playlist-check`), Listening stats app
-(`listening-stats`) and the Cover ambience snippet (`cover-ambience`). Mapping and the API additions
+Queue tools (`queue-tools`), Playlists containing this (`playlist-check`) and the Cover ambience snippet (`cover-ambience`). Mapping and the API additions
 they needed: [docs/research/spicetify-extensions.md](docs/research/spicetify-extensions.md) §9.
 
 ## Licenses

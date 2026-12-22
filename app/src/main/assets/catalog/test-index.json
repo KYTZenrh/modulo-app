@@ -99,6 +99,51 @@
    ]
   },
   {
+   "id": "lyrics",
+   "name": "Lyrics",
+   "version": "1.1.2",
+   "type": "app",
+   "description": "Synced lyrics from LRCLIB (lrclib.net, free and keyless). Follows the current track, highlights the current line, tap a line to jump there. Matching handles YouTube channel names (VEVO, - Topic, CamelCase) and falls back to a title-only search. Results are cached on the device.",
+   "author": "Modulo",
+   "permissions": [
+    "player:read",
+    "player:control",
+    "network",
+    "storage"
+   ],
+   "network": [
+    "lrclib.net"
+   ],
+   "baseUrl": "bundled:test-addons/lyrics/",
+   "files": [
+    {
+     "path": "modulo.json",
+     "sha256": "e8678cc4946cd160f89d40820e7ed3bb426fd080d0393ed713cf5052155f9338",
+     "size": 747
+    },
+    {
+     "path": "index.html",
+     "sha256": "28d8ead2ca32f279d11e7d109f541b19398d974175d0d9b7dd499d7aab351620",
+     "size": 493
+    },
+    {
+     "path": "match.js",
+     "sha256": "fb7c997c91d5fe59eb438d13757b5b0f1200a64c8bd82b3b357a0bdea1064b16",
+     "size": 4990
+    },
+    {
+     "path": "app.js",
+     "sha256": "dc2f229c78088f11ec9e6cfe376677bb4f109e7d4a4ae7f3014103353c3184ae",
+     "size": 5126
+    },
+    {
+     "path": "style.css",
+     "sha256": "24553db0c14e7b87208e3958fe44dc9b7b1709aab2a204f67ba3a833b05b908f",
+     "size": 769
+    }
+   ]
+  },
+  {
    "id": "queue-id-only",
    "name": "Test: queue by id only",
    "version": "1.0.0",

@@ -190,7 +190,7 @@ Lyrics = { kind: 'word' | 'line' | 'plain' | 'instrumental', estimated: bool,
 **(1) Lyricsfile 1.0** (primary; from `record.lyricsfile`, use when `hasWordSync` is true)
 
 - Parsing YAML: the add-on page cannot load a CDN. Two options: vendor `js-yaml` 4.1.x (MIT, about 40 KB
-  minified) into `catalog/addons/lyrics/` and call `jsyaml.load(text, { schema: jsyaml.JSON_SCHEMA })`
+  minified) into `catalog/test-addons/lyrics/` and call `jsyaml.load(text, { schema: jsyaml.JSON_SCHEMA })`
   (what lyrics-plus does); or parse natively in Kotlin (snakeyaml-engine) and return JSON over the bridge.
   Vendoring is simpler and keeps native untouched. Either way it is a new dependency, so it needs approval.
 - Validation (mirror lyrics-plus `Lyricsfile.js`, which follows the spec): reject size > 1 MB, nesting > 32,

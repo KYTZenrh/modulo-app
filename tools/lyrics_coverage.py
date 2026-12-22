@@ -29,7 +29,7 @@ def main():
     A.SERIAL = a.serial
     A.adb("shell", "am", "start", "-n", "dev.modulo.app/.ui.MainActivity"); time.sleep(4)
     A.call("addons.restoreDefaults"); A.call("player.clear")
-    A.install(A.BUNDLED, "lyrics")
+    A.install(A.TESTS, "lyrics")
     A.js("(App.go('app',{id:'lyrics'}), 1)"); time.sleep(2)
     rows = []
     for lang, era, q in QUERIES:

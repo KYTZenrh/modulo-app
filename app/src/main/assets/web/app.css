@@ -92,7 +92,6 @@ p { margin: 8px 0; }
 .nav button.active .icon { stroke-width: 2.3; }
 .nav button:active .ico { transform: scale(.9); }
 body.hide-nav-labels .nav .lbl { display: none; }
-body.hide-nav-apps .nav [data-nav="apps"] { display: none; }
 
 /* ---------- buttons & chips ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: var(--bg-elev-2); border: 1px solid transparent; padding: 9px 16px; border-radius: 999px; font-weight: 600; font-size: 14px; min-height: 38px; transition: transform .12s var(--ease), opacity .12s; }
@@ -143,7 +142,6 @@ body.hide-nav-apps .nav [data-nav="apps"] { display: none; }
 .list.no-art .item { min-height: 60px; gap: 14px; }
 .item .eq { display: none; color: var(--accent); }
 .item.playing .eq { display: block; }
-.item.playing .rank { display: none; }
 .section-head { display: flex; align-items: baseline; gap: 10px; margin: 26px 0 12px; }
 .section-head h2 { margin: 0; flex: 1; min-width: 0; }
 #view > section:first-child > .section-head:first-child, #view > .section-head:first-child { margin-top: 8px; }

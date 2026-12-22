@@ -41,7 +41,7 @@ const SettingsViews = (() => {
         link('CSS snippets', addons.filter(a => a.type === 'snippet').length + ' installed', () => App.go('appearance'), 'sliders-horizontal'),
         link('Hide UI parts', (s.hiddenParts || []).length + ' hidden', () => App.go('hideparts'), 'eye-off')),
       ...section('Add-ons',
-        link('Marketplace', 'Extensions, themes, snippets, apps', () => App.go('marketplace'), 'store'),
+        link('Marketplace', 'Extensions, themes, snippets', () => App.go('marketplace'), 'store'),
         link('Installed add-ons', addons.length + ' installed', () => App.go('addons'), 'puzzle')),
       ...section('Playback',
         settingRow('On-device PO token', 'Generate YouTube attestation tokens locally (WebView, separate process). Unlocks more playback methods.', switchInput(s.poToken, v => set({ poToken: v }))),
@@ -191,7 +191,9 @@ const SettingsViews = (() => {
         switchInput(a.enabled, async v => { try { await Native.call('addons.setEnabled', { id: a.id, enabled: v }); } catch (e) { toast(e.message, { error: true }); } })),
       a.error ? h('div', { class: 'error-box small', text: a.error }) : null,
       (a.permissions || []).length ? h('div', { class: 'small muted', style: { marginTop: '6px' }, text: 'Permissions: ' + a.permissions.join(', ') + ((a.network || []).length ? ' (' + a.network.join(', ') + ')' : '') }) : null,
-      h('div', { class: 'row', style: { marginTop: '10px' } }, h('button', { class: 'btn danger', onclick: async () => {
+      h('div', { class: 'row', style: { marginTop: '10px', gap: '8px' } },
+        a.type === 'app' && a.enabled && a.manifest ? h('button', { class: 'btn', text: 'Open', onclick: () => App.go('app', { id: a.id }) }) : null,
+        h('button', { class: 'btn danger', onclick: async () => {
         if (!await confirm('Uninstall ' + a.id + '?', 'Its files, stored data and effects are removed.', 'Uninstall', true)) return;
         await Native.call('addons.uninstall', { id: a.id }); toast('Uninstalled'); addonsView(root);
       } }, icon('trash-2'), h('span', { text: 'Uninstall' })))))));
@@ -205,12 +207,12 @@ const SettingsViews = (() => {
     const urls = await Native.call('addons.catalogs');
     if (!mpCatalog || !urls.includes(mpCatalog)) mpCatalog = urls[0];
     const sel = h('select', { onchange: e => { mpCatalog = e.target.value; marketplace(root); } }, urls.map(u => h('option', { value: u, text: u.startsWith('bundled:') ? 'Bundled catalog (offline)' : u, selected: u === mpCatalog })));
-    const tabs = h('div', { class: 'chips' }, [['extension', 'Extensions'], ['theme', 'Themes'], ['snippet', 'Snippets'], ['app', 'Custom apps']].map(([k, l]) =>
+    const tabs = h('div', { class: 'chips' }, [['extension', 'Extensions'], ['theme', 'Themes'], ['snippet', 'Snippets']].map(([k, l]) =>
       h('button', { class: 'chip' + (mpTab === k ? ' active' : ''), text: l, onclick: () => { mpTab = k; marketplace(root); } })));
     const body = h('div');
     root.replaceChildren(h('div', { class: 'row', style: { margin: '4px 0 8px' } }, h('div', { class: 'grow' }, sel), btn('plus', 'Source', () => addCatalog(root))), tabs, body);
     Views.asyncView(body, () => Native.call('addons.fetchCatalog', { url: mpCatalog }), cat => {
-      const entries = (cat.addons || []).filter(e => e.type === mpTab);
+      const entries = (cat.addons || []).filter(e => e.type === mpTab || (mpTab === 'extension' && e.type === 'app'));   // only added sources have apps
       if (!entries.length) return UI.empty('store', 'Nothing in this category.');
       return entries.map(e => entryCard(e, cat.url, root));
     }, () => UI.skeleton('rows', 4));

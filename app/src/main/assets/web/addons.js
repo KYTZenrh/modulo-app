@@ -38,7 +38,7 @@ const Addons = (() => {
     const want = new Set(installed.filter(a => a.enabled && a.type === 'extension' && a.manifest).map(a => a.id));
     for (const id of [...runtimes.keys()]) if (!want.has(id)) stopExtension(id);
     for (const id of want) if (!runtimes.has(id)) startExtension(info(id));
-    if (currentApp && !has(currentApp.id)) App.go('apps');
+    if (currentApp && !has(currentApp.id)) App.go('addons', null, true);
     renderTopBar();
     return installed;
   }

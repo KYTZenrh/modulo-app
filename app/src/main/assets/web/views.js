@@ -270,16 +270,6 @@ const Views = (() => {
         : empty('list-music', 'The queue is empty.'));
   }
 
-  function apps(root) {
-    App.setTitle('Apps');
-    const list = Addons.apps();
-    root.replaceChildren(list.length ? h('div', { class: 'list' }, list.map(a => h('div', { class: 'item', role: 'button', onclick: () => App.go('app', { id: a.id }) },
-      h('div', { class: 'thumb tile' }, UI.iconOrText(a.manifest.app.icon || 'layout-grid')),
-      h('div', { class: 'grow' }, h('div', { class: 't1', text: a.manifest.app.title }), h('div', { class: 't2 ellipsis', text: a.manifest.description || '' })),
-      h('span', { class: 'trail' }, icon('chevron-right', { size: 20 })))))
-      : empty('layout-grid', 'No custom apps installed.', h('button', { class: 'btn', text: 'Open the Marketplace', onclick: () => App.go('marketplace', { tab: 'app' }) })));
-  }
-
   function customApp(root, { id }) {
     const a = Addons.list().find(x => x.id === id);
     App.setTitle(a && a.manifest ? a.manifest.app.title : id);
@@ -289,7 +279,7 @@ const Views = (() => {
 
   function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
 
-  return { home, search, collection, artist, library, playlist, queue, apps, customApp, trackMenu, asyncView, trackList };
+  return { home, search, collection, artist, library, playlist, queue, customApp, trackMenu, asyncView, trackList };
 })();
 
 /* Player helper used by views. */

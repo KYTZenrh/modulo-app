@@ -2,7 +2,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert');
-const M = require('../../app/src/main/assets/catalog/addons/lyrics/match.js');
+const M = require('../../app/src/main/assets/catalog/test-addons/lyrics/match.js');
 
 test('Despacito regression: VEVO channel + "Artist - Title ft." video title', () => {
   const c = M.clean({ title: 'Luis Fonsi - Despacito ft. Daddy Yankee', artist: 'LuisFonsiVEVO' });
@@ -68,5 +68,5 @@ test('the host copy of match.js equals the lyrics add-on copy (except the header
   const fs = require('node:fs');
   const strip = p => fs.readFileSync(p, 'utf8').split('\n').slice(1).join('\n');
   assert.strictEqual(strip(require.resolve('../../app/src/main/assets/web/lyrics/match.js')),
-                     strip(require.resolve('../../app/src/main/assets/catalog/addons/lyrics/match.js')));
+                     strip(require.resolve('../../app/src/main/assets/catalog/test-addons/lyrics/match.js')));
 });

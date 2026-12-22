@@ -7,7 +7,6 @@ const Theme = (() => {
     'home-recent': 'Home: "Recently played" shelf',
     'home-charts': 'Home: trending charts',
     'nav-labels': 'Navigation labels',
-    'nav-apps': 'Navigation: Apps tab',
     'mini-like': 'Mini player: like button',
     'np-sleep': 'Now playing: sleep timer button',
     'np-queue': 'Now playing: queue button',

@@ -12,12 +12,12 @@ const App = (() => {
   const topbar = document.querySelector('.topbar');
   const stack = [];
   const ROUTES = {
-    home: Views.home, search: Views.search, library: Views.library, apps: Views.apps,
+    home: Views.home, search: Views.search, library: Views.library,
     collection: Views.collection, artist: Views.artist, playlist: Views.playlist, queue: Views.queue, app: Views.customApp,
     settings: SettingsViews.settings, appearance: SettingsViews.appearance, hideparts: SettingsViews.hideParts,
     addons: SettingsViews.addonsView, marketplace: SettingsViews.marketplace, diagnostics: SettingsViews.diagnostics, harness: SettingsViews.harness,
   };
-  const TABS = ['home', 'search', 'library', 'apps', 'settings'];
+  const TABS = ['home', 'search', 'library', 'settings'];
   let state = {};
   let settings = {};
 
@@ -484,7 +484,7 @@ const App = (() => {
   Native.on('player.error', e => toast(e.message, { error: true, duration: 6000 }));
   Native.on('player.sleep', () => Native.call('player.state').then(onState));
   Native.on('settings.changed', s => { settings = s; refreshTheme(); });
-  Native.on('addons.changed', () => reloadAddons().then(() => { const c = stack[stack.length - 1]; if (c && ['addons', 'apps', 'appearance'].includes(c.name)) render(false); }));
+  Native.on('addons.changed', () => reloadAddons().then(() => { const c = stack[stack.length - 1]; if (c && ['addons', 'appearance'].includes(c.name)) render(false); }));
   Native.on('library.changed', () => { const c = stack[stack.length - 1]; if (c && ['library', 'playlist'].includes(c.name)) { const y = view.scrollTop; render(false); restoreScroll(c, y); } Native.call('player.state').then(onState); });
   Native.on('app.resume', () => Native.call('player.state').then(onState).catch(() => {}));
 

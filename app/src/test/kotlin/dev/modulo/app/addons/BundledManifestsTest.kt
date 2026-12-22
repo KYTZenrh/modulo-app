@@ -26,7 +26,6 @@ class BundledManifestsTest {
             "playback-speed" to setOf("player:read", "player:control", "ui"),
             "queue-tools" to setOf("player:read", "queue", "ui"),
             "playlist-check" to setOf("library:read", "ui"),
-            "listening-stats" to setOf("library:read"),
             "cover-ambience" to emptySet(),
         )
         for ((id, perms) in expected) {
