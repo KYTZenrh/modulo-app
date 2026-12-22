@@ -20,7 +20,7 @@ YouTube Music / YouTube. Free, no root, no account. GPL-3.0. Personal project, n
 - Automatic backup to `Documents/Modulo`, which survives an uninstall; offered for restore on first start.
 - Updates: the app checks this project's GitHub releases when it opens (can be switched off) and hands the
   new version to Android's installer. `tools/release.sh` publishes one.
-- Wrapped: an on-device yearly story that opens by itself on 1 December.
+- Wrapped: an on-device yearly story with music that opens by itself on 1 December and closes when the month ends.
 
 Measured results: [docs/PHASE1.md](docs/PHASE1.md).
 

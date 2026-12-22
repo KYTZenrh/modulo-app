@@ -10,8 +10,8 @@ import java.time.ZoneId
 /**
  * Wrapped: a private, on-device listening log (only written after the user agreed, setting
  * `wrappedConsent`). One JSON line per listen of at least [MIN_MS], in `wrapped/plays-<year>.jsonl`.
- * Nothing here leaves the phone. Wrapped for year Y opens on 1 December Y and stays the
- * current one until 30 November Y+1; older years stay viewable.
+ * Nothing here leaves the phone. Wrapped can only be watched in December; the year's
+ * own one opens on the 1st. The log itself is kept, for the next years' comparison.
  */
 class Wrapped(private val dir: File, private val zone: () -> ZoneId = { ZoneId.systemDefault() }) {
     private fun file(year: Int) = File(dir, "plays-$year.jsonl")
@@ -58,8 +58,8 @@ class Wrapped(private val dir: File, private val zone: () -> ZoneId = { ZoneId.s
         /** A listen counts after 30 s, like a stream on the big services. */
         const val MIN_MS = 30_000L
 
-        /** The Wrapped year shown on [today]: this year from 1 December, else last year. */
-        fun currentYear(today: LocalDate): Int = if (today.monthValue == 12) today.year else today.year - 1
+        /** The Wrapped that is open on [today]: this year's in December, else none. */
+        fun openYear(today: LocalDate): Int? = today.year.takeIf { today.monthValue == 12 }
 
         /** Channel names of music videos -> artist: "LuisFonsiVEVO" -> "LuisFonsi", "Adele - Topic" -> "Adele". */
         fun cleanArtist(s: String?): String? = s?.replace(Regex("""\s*-\s*Topic$|\s*VEVO$|\s+Official$""",RegexOption.IGNORE_CASE), "")
@@ -97,8 +97,8 @@ class Wrapped(private val dir: File, private val zone: () -> ZoneId = { ZoneId.s
 
             val months = LongArray(12).also { m -> ps.forEach { m[it.second.monthValue - 1] += it.third } }
             val hours = LongArray(24).also { h -> ps.forEach { h[it.second.hour] += it.third } }
-            val parts = linkedMapOf("morning" to 5..11, "afternoon" to 12..16, "evening" to 17..21, "night" to (22..23) + (0..4))
-                .mapValues { (_, hs) -> hs.sumOf { hours[it] } }
+            val hoursOf = linkedMapOf("morning" to (5..11).toList(), "afternoon" to (12..16).toList(), "evening" to (17..21).toList(), "night" to (22..23) + (0..4))
+            val parts = hoursOf.mapValues { (_, hs) -> hs.sumOf { hours[it] } }
             val byDay = ps.groupBy { it.second.toLocalDate() }.mapValues { (_, g) -> g.sumOf { it.third } }
             var streak = 0; var best = 0; var prev: LocalDate? = null
             for (d in byDay.keys.sorted()) { streak = if (prev != null && d == prev.plusDays(1)) streak + 1 else 1; best = maxOf(best, streak); prev = d }
@@ -111,6 +111,12 @@ class Wrapped(private val dir: File, private val zone: () -> ZoneId = { ZoneId.s
                     "bestDay" to best.key.toString(), "bestDayPlays" to best.value.size)
             }
 
+            /** The song played most in some part of the year. */
+            fun songOf(part: List<Triple<JsonObject, java.time.ZonedDateTime, Long>>) =
+                part.groupBy { it.first["id"].str() }.values.maxByOrNull { it.size }?.let { track(it.last().first) }
+            val peak = if (totalMs > 0) months.indices.maxBy { months[it] } + 1 else null
+            val time = if (totalMs > 0) parts.maxBy { it.value }.key else null
+
             return obj(
                 "year" to year, "plays" to ps.size, "minutes" to totalMs / 60_000,
                 "songCount" to songs.size, "artistCount" to artists.size, "days" to byDay.size, "longestStreak" to best,
@@ -120,8 +126,9 @@ class Wrapped(private val dir: File, private val zone: () -> ZoneId = { ZoneId.s
                 "playlist" to songs.take(100).map { track(it.first) },
                 "topSongJourney" to journey,
                 "style" to if (ps.isEmpty()) null else style(share, ps.size, songs.size, artists.size),
-                "months" to months.map { it / 60_000 }, "peakMonth" to if (totalMs > 0) months.indices.maxBy { months[it] } + 1 else null,
-                "timeOfDay" to if (totalMs > 0) parts.maxBy { it.value }.key else null,
+                "months" to months.map { it / 60_000 }, "peakMonth" to peak,
+                "peakMonthSong" to songOf(ps.filter { it.second.monthValue == peak }),
+                "timeOfDay" to time, "timeOfDaySong" to songOf(ps.filter { it.second.hour in hoursOf[time].orEmpty() }),
                 "topDay" to topDay?.let { obj("date" to it.key.toString(), "minutes" to it.value / 60_000) },
                 "firstSong" to ps.firstOrNull()?.let { JsonObject(track(it.first) + obj("date" to it.second.toLocalDate().toString())) },
             )

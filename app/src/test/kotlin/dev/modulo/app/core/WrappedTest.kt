@@ -30,6 +30,7 @@ class WrappedTest {
         assertEquals(57L, s["topArtistShare"].long())   // 12 of 21 minutes
         assertEquals(1L, s["peakMonth"].long())
         assertEquals("night", s["timeOfDay"].str())
+        assertEquals("a", s["timeOfDaySong"]["id"].str()); assertEquals("a", s["peakMonthSong"]["id"].str())
         assertEquals(3L, s["longestStreak"].long())
         assertEquals("2026-01-01", s["firstSong"].objOrNull()!!["date"].str())
     }
@@ -70,9 +71,10 @@ class WrappedTest {
         assertEquals(0L, s["plays"].long()); assertEquals(null, s["peakMonth"].str())
     }
 
-    @Test fun yearSwitchesOnFirstOfDecember() {
-        assertEquals(2025, Wrapped.currentYear(LocalDate.of(2026, 11, 30)))
-        assertEquals(2026, Wrapped.currentYear(LocalDate.of(2026, 12, 1)))
-        assertEquals(2026, Wrapped.currentYear(LocalDate.of(2027, 1, 15)))
+    @Test fun openOnlyInDecember() {
+        assertEquals(null, Wrapped.openYear(LocalDate.of(2026, 11, 30)))
+        assertEquals(2026, Wrapped.openYear(LocalDate.of(2026, 12, 1)))
+        assertEquals(2026, Wrapped.openYear(LocalDate.of(2026, 12, 31)))
+        assertEquals(null, Wrapped.openYear(LocalDate.of(2027, 1, 1)))
     }
 }

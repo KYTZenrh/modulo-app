@@ -3,8 +3,9 @@
  * Wrapped: a year-in-music story built from the on-device listening log (native `wrapped.*`).
  * - First start: asks once whether to keep that log (setting `wrappedConsent`).
  * - Wrapped for year Y opens by itself the first time the app starts on/after 1 December Y
- *   (setting `wrappedShown` remembers it), and can be reopened from Library or Settings.
- *   The year rolls over by itself: native `wrapped.status` picks it from today's date.
+ *   (setting `wrappedShown` remembers it), and can be reopened from Library or Settings until the
+ *   month ends: native `wrapped.status` has no year outside December.
+ * - Every page has its own music (`el.music`, native `wrapped.music`).
  * The story: full-screen slides with progress bars; tap right = next, left = back, hold = pause.
  */
 const Wrapped = (() => {
@@ -29,7 +30,7 @@ const Wrapped = (() => {
   async function ask() {
     const body = h('div', { class: 'wr-ask' },
       h('div', { class: 'wr-ask-art' }, h('span', { text: 'Wrapped' })),
-      h('p', { text: 'Modulo can remember what you listen to — songs, artists, when, and for how long — to make your yearly Wrapped, which opens every 1 December.' }),
+      h('p', { text: 'Modulo can remember what you listen to — songs, artists, when, and for how long — to make your yearly Wrapped, which opens on 1 December and closes when the month ends.' }),
       h('ul', {},
         h('li', { text: 'Stored only on this phone. Never uploaded or shared.' }),
         h('li', { text: 'A song counts after 30 seconds of listening.' }),
@@ -45,7 +46,7 @@ const Wrapped = (() => {
     if (settings.wrappedConsent == null) { await ask(); return; }
     if (!settings.wrappedConsent) return;
     const st = await Native.call('wrapped.status');
-    if ((settings.wrappedShown || 0) >= st.year) return;   // st.year only becomes this year on 1 December
+    if (!st.year || (settings.wrappedShown || 0) >= st.year) return;
     const s = await Native.call('wrapped.stats', { year: st.year });
     if (!s.plays) return;
     await Native.call('settings.set', { changes: { wrappedShown: st.year } });
@@ -98,7 +99,13 @@ const Wrapped = (() => {
   function slides(s, before) {
     const y = s.year, top = s.topSongs[0], art1 = s.topArtists[0];
     const out = [];
-    out.push(h('section', { class: 'wr-slide g-violet intro' },
+    // ---- music: a page's candidates, best first (native skips what is in the trash bin) ----
+    const same = n => String(n || '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+    const rest = s.playlist.slice(3);                                       // not an answer of the quiz
+    const mild = rest.length ? rest : s.topSongs.slice(1).reverse();
+    const ofTopArtist = art1 ? s.playlist.filter(t => t.id !== top.id && same(t.artist) === same(art1.name)).concat(art1.song) : [];
+    const page = (music, el) => { el.music = music.filter(Boolean); out.push(el); };
+    page(mild, h('section', { class: 'wr-slide g-violet intro' },
       h('div', { class: 'wr-tiles' }, s.topSongs.slice(0, 4).map((t, i) => a(0.15 + i * 0.12, cover(t, 'tile t' + i), 'pop'))),
       h('div', { class: 'wr-center' },
         a(0.2, h('div', { class: 'wr-kicker', text: 'Modulo' })),
@@ -107,7 +114,7 @@ const Wrapped = (() => {
     if (!s.plays) return out;
 
     const days = s.minutes / 1440;
-    out.push(h('section', { class: 'wr-slide g-coral' }, blobs(),
+    page(mild.slice(1).concat(mild), h('section', { class: 'wr-slide g-coral' }, blobs(),
       h('div', { class: 'wr-center' },
         a(0.1, h('p', { class: 'wr-lead', text: 'This year you listened for' })),
         h('div', { class: 'wr-mega' }, count(s.minutes, 0.3)),
@@ -115,9 +122,9 @@ const Wrapped = (() => {
         a(1.4, h('p', { class: 'wr-sub', text: (days >= 1 ? 'That’s ' + days.toFixed(1) + ' days of music, ' : 'That’s ') + 'across ' + plural(s.songCount, 'song', 'songs') + ' and ' + plural(s.artistCount, 'artist', 'artists') + '.' })),
         before && before.minutes ? a(1.8, h('p', { class: 'wr-chip', text: s.minutes >= before.minutes ? '▲ ' + nf.format(s.minutes - before.minutes) + ' more than in ' + before.year : '▼ ' + nf.format(before.minutes - s.minutes) + ' fewer than in ' + before.year })) : null)));
 
-    if (s.topSongs.length >= 3) out.push(quiz(s));
+    if (s.topSongs.length >= 3) page(rest.slice(1).concat(rest), quiz(s));
 
-    if (top) out.push(h('section', { class: 'wr-slide g-lime dark' }, blobs(),
+    if (top) page([top], h('section', { class: 'wr-slide g-lime dark' }, blobs(),
       h('div', { class: 'wr-center' },
         a(0.1, h('p', { class: 'wr-kicker', text: 'Your top song' })),
         a(0.3, h('div', { class: 'wr-vinyl' }, h('div', { class: 'disc' }), cover(top, 'label')), 'spin'),
@@ -125,12 +132,12 @@ const Wrapped = (() => {
         a(1.05, h('p', { class: 'wr-lead', text: top.artist || '' })),
         a(1.4, h('p', { class: 'wr-sub', text: 'You played it ' + plural(top.plays, 'time', 'times') + ' — ' + plural(top.minutes, 'minute', 'minutes') + ' together.' })))));
 
-    if (s.topSongJourney && top.plays > 1) out.push(journeySlide(s));
-    out.push(rankSlide('g-ink', 'Your top songs', s.topSongs.map(t => ({ t, a: t.title, b: t.artist, n: plural(t.plays, 'play', 'plays') }))));
+    if (s.topSongJourney && top.plays > 1) page([top], journeySlide(s));
+    page(s.topSongs.slice(1).concat(top), rankSlide('g-ink', 'Your top songs', s.topSongs.map(t => ({ t, a: t.title, b: t.artist, n: plural(t.plays, 'play', 'plays') }))));
 
     if (art1) {
       const pic = cover(art1.song, 'round big');
-      out.push(h('section', { class: 'wr-slide g-sun dark' }, blobs(),
+      page(ofTopArtist, h('section', { class: 'wr-slide g-sun dark' }, blobs(),
         h('div', { class: 'wr-center' },
           a(0.1, h('p', { class: 'wr-kicker', text: 'Your top artist' })),
           a(0.3, h('div', { class: 'wr-halo' }, pic), 'pop'),
@@ -140,17 +147,18 @@ const Wrapped = (() => {
       artistPhoto(art1, pic);
     }
 
-    out.push(rankSlide('g-ocean', 'Your top artists', s.topArtists.map(x => ({ t: x.song, a: x.name, b: null, n: plural(x.minutes, 'min', 'min'), round: true }))));
+    page(s.topArtists.slice(1).map(x => x.song).concat(ofTopArtist), rankSlide('g-ocean', 'Your top artists', s.topArtists.map(x => ({ t: x.song, a: x.name, b: null, n: plural(x.minutes, 'min', 'min'), round: true }))));
 
     const st = STYLES[s.style];
-    if (st) out.push(h('section', { class: 'wr-slide g-dusk' }, blobs(), h('div', { class: 'wr-center' },
+    const byStyle = { superfan: ofTopArtist, repeater: [top], explorer: s.playlist.slice().reverse(), allrounder: mild }[s.style];
+    if (st) page(byStyle, h('section', { class: 'wr-slide g-dusk' }, blobs(), h('div', { class: 'wr-center' },
       a(0.1, h('p', { class: 'wr-kicker', text: 'Your listening style' })),
       a(0.5, h('div', { class: 'wr-badge' }, h('div', { class: 'wr-orb' }, icon(st[1], { size: 64 })), h('h2', { class: 'wr-big', text: st[0] })), 'flip'),
       a(1.3, h('p', { class: 'wr-sub', text: st[2] })))));
 
     if (s.peakMonth) {
       const max = Math.max(1, ...s.months);
-      out.push(h('section', { class: 'wr-slide g-violet' },
+      page([s.peakMonthSong], h('section', { class: 'wr-slide g-violet' },
         h('div', { class: 'wr-center' },
           a(0.1, h('p', { class: 'wr-kicker', text: 'Your peak month' })),
           a(0.25, h('h2', { class: 'wr-big', text: MONTHS[s.peakMonth - 1] })),
@@ -167,7 +175,7 @@ const Wrapped = (() => {
         evening: ['g-dusk', 'moon', 'An evening listener', 'Most of your listening happened in the evening.'],
         night: ['g-night', 'moon', 'You’re a night owl', 'Most of your listening happened late at night.'],
       }[s.timeOfDay];
-      out.push(h('section', { class: 'wr-slide ' + T[0] }, s.timeOfDay === 'night' || s.timeOfDay === 'evening' ? stars() : blobs(),
+      page([s.timeOfDaySong], h('section', { class: 'wr-slide ' + T[0] }, s.timeOfDay === 'night' || s.timeOfDay === 'evening' ? stars() : blobs(),
         h('div', { class: 'wr-center' },
           a(0.1, h('div', { class: 'wr-orb' }, icon(T[1], { size: 64 })), 'pop'),
           a(0.5, h('h2', { class: 'wr-big', text: T[2] })),
@@ -178,7 +186,7 @@ const Wrapped = (() => {
     if (s.longestStreak > 1) facts.push(['Longest streak', plural(s.longestStreak, 'day', 'days') + ' in a row']);
     if (s.topDay) facts.push(['Biggest day', fmtDate(s.topDay.date) + ' · ' + plural(s.topDay.minutes, 'minute', 'minutes')]);
     facts.push(['Days with music', plural(s.days, 'day', 'days')]);
-    out.push(h('section', { class: 'wr-slide g-coral' }, blobs(),
+    page([s.firstSong], h('section', { class: 'wr-slide g-coral' }, blobs(),
       h('div', { class: 'wr-center left' },
         a(0.1, h('p', { class: 'wr-kicker', text: 'Your habits' })),
         facts.map((f, i) => a(0.3 + i * 0.25, h('div', { class: 'wr-fact' }, h('div', { class: 'k', text: f[0] }), h('div', { class: 'v', text: f[1] })))),
@@ -186,7 +194,7 @@ const Wrapped = (() => {
           h('div', {}, h('div', { class: 'k', text: 'Your first song of ' + y }), h('div', { class: 'v', text: s.firstSong.title || '' }),
             h('div', { class: 'k', text: (s.firstSong.artist || '') + ' · ' + fmtDate(s.firstSong.date) })))) : null)));
 
-    out.push(summary(s));
+    page([top], summary(s));
     return out;
   }
 
@@ -259,12 +267,21 @@ const Wrapped = (() => {
     const bars = h('div', { class: 'wr-progress' }, list.map((_, k) => css(h('i', {}, h('b')), { '--ms': msOf(k) + 'ms' })));
     const root = h('div', { class: 'wr', role: 'dialog', 'aria-label': 'Wrapped ' + s.year },
       h('div', { class: 'wr-stage' }, list), bars,
+      h('button', { class: 'wr-share wr-sound', 'aria-label': 'Turn music off', onclick: toggleSound }, icon('volume-2', { size: 22 })),
       h('button', { class: 'wr-share', 'data-share': '', 'aria-label': 'Share this slide' }, icon('upload', { size: 22 })),
       h('button', { class: 'wr-close', 'aria-label': 'Close', onclick: e => { e.stopPropagation(); close(); } }, icon('x', { size: 26 })));
+    Native.call('wrapped.prepareMusic', { tracks: list.map(l => l.music && l.music[0]).filter(Boolean) }).catch(() => {});
     document.body.append(root);
     requestAnimationFrame(() => root.classList.add('in'));
     let i = -1, timer = null, left = SLIDE_MS, startedAt = 0, paused = false, closed = false;
 
+    let muted = false;
+    function toggleSound(e) {
+      const b = e.currentTarget; muted = !muted;
+      b.replaceChildren(icon(muted ? 'volume-x' : 'volume-2', { size: 22 }));
+      b.setAttribute('aria-label', muted ? 'Turn music on' : 'Turn music off');
+      Native.call('wrapped.mute', { on: muted }).catch(() => {});
+    }
     function show(n) {
       n = Math.max(0, Math.min(list.length - 1, n));
       if (n === i) return;
@@ -281,6 +298,7 @@ const Wrapped = (() => {
       cur.querySelectorAll('.wr-choice').forEach(b => b.classList.remove('right', 'picked'));
       const v = cur.querySelector('.wr-verdict'); if (v) v.textContent = '';
       runCounts(cur);
+      Native.call('wrapped.music', { tracks: cur.music || [], next: (list[i + 1] && list[i + 1].music) || [] }).catch(() => {});
       left = msOf(i); schedule();
     }
     function schedule() {
@@ -298,6 +316,7 @@ const Wrapped = (() => {
     function close() {
       if (closed) return; closed = true;
       clearTimeout(timer);
+      Native.call('wrapped.musicStop').catch(() => {});
       root.classList.remove('in'); root.classList.add('out');
       setTimeout(() => root.remove(), UI.reduceMotion.matches ? 0 : 320);
       UI.backStack = UI.backStack.filter(f => f !== close);
@@ -360,7 +379,7 @@ const Wrapped = (() => {
   }
 
   // ---------- entry points ----------
-  /** Library banner: this Wrapped (from 1 December) or a countdown with minutes so far. */
+  /** Library banner: this Wrapped (in December) or a countdown that gives nothing away. */
   function banner() {
     const box = h('div');
     (async () => {
@@ -368,7 +387,7 @@ const Wrapped = (() => {
       if (!set.wrappedConsent) return;
       const st = await Native.call('wrapped.status');
       const thisYear = Number(st.today.slice(0, 4));
-      if (st.years.includes(st.year)) {
+      if (st.year && st.years.includes(st.year)) {
         const s = await Native.call('wrapped.stats', { year: st.year });
         if (s.plays) {
           box.replaceChildren(h('button', { class: 'wr-banner', onclick: () => open(st.year, s) },
@@ -378,13 +397,12 @@ const Wrapped = (() => {
           return;
         }
       }
-      if (st.year < thisYear) {   // before 1 December: countdown to this year's Wrapped
-        const s = await Native.call('wrapped.stats', { year: thisYear });
+      if (!st.year) {   // countdown to this year's Wrapped
         const days = Math.ceil((new Date(thisYear, 11, 1) - new Date(st.today + 'T00:00')) / 864e5);
         box.replaceChildren(h('div', { class: 'wr-banner soon' },
           h('div', { class: 'grow' }, h('div', { class: 'k', text: 'Wrapped ' + thisYear }),
             h('div', { class: 'v sm', text: days <= 1 ? 'Opens tomorrow' : 'Opens in ' + days + ' days' }),
-            h('div', { class: 'k', text: nf.format(s.minutes) + ' minutes so far' })),
+            h('div', { class: 'k', text: 'Your stats stay a surprise until then' })),
           h('span', { class: 'go' }, icon('clock'))));
       }
     })().catch(() => {});

@@ -18,8 +18,8 @@ android {
         applicationId = "dev.modulo.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = (findProperty("testVersionCode") as String?)?.toInt() ?: 5
-        versionName = (findProperty("testVersionName") as String?) ?: "0.9.1"
+        versionCode = (findProperty("testVersionCode") as String?)?.toInt() ?: 6
+        versionName = (findProperty("testVersionName") as String?) ?: "0.9.2"
         buildConfigField("String", "UPDATE_URL", "\"https://api.github.com/repos/KYTZenrh/modulo-app/releases/latest\"")
     }
 

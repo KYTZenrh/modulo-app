@@ -65,6 +65,7 @@ class Bridge(private val app: ModuloApp, private val activity: MainActivity, pri
 
     fun dispose() {
         app.hub.unlisten(playerListener)
+        app.storyMusic.stop(resume = false)
         app.diagnostics.unlisten(diagListener)
         app.addons.unlisten(addonListener)
         app.settings.unlisten(settingsListener)
@@ -172,10 +173,14 @@ class Bridge(private val app: ModuloApp, private val activity: MainActivity, pri
         "wrapped.status" -> {
             val today = p["now"].long()?.takeIf { BuildConfig.DEBUG }?.let { java.time.Instant.ofEpochMilli(it).atZone(java.time.ZoneId.systemDefault()).toLocalDate() }
                 ?: java.time.LocalDate.now()
-            obj("year" to dev.modulo.app.core.Wrapped.currentYear(today), "today" to today.toString(), "years" to app.wrapped.years())
+            obj("year" to dev.modulo.app.core.Wrapped.openYear(today), "today" to today.toString(), "years" to app.wrapped.years())
         }
         "wrapped.stats" -> app.wrapped.stats(p.i("year"))
         "wrapped.clear" -> { app.wrapped.clear(); withContext(Dispatchers.IO) { if (app.settings.bool("autoBackup") && app.backup.lastAt() != null) app.backup.write() }; null }
+        "wrapped.prepareMusic" -> { app.storyMusic.prepare(p.tracks("tracks")); null }
+        "wrapped.music" -> obj("id" to app.storyMusic.play(p.tracks("tracks"), p.tracks("next")))
+        "wrapped.mute" -> { app.storyMusic.mute(p.b("on")); null }
+        "wrapped.musicStop" -> { app.storyMusic.stop(resume = true); null }
         "wrapped.share" -> { shareScreen(p.i("x"), p.i("y"), p.i("width"), p.i("height")); null }
 
         // ---------- automatic backup ----------

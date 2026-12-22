@@ -147,8 +147,8 @@ class MainActivity : Activity() {
         }
     }
 
-    override fun onResume() { super.onResume(); resumed = true; lastHeartbeat = SystemClock.elapsedRealtime(); main.postDelayed(watchdog, 2_000); bridge?.emit("app.resume", null) }
-    override fun onPause() { resumed = false; app.backup.flush(); main.removeCallbacks(watchdog); super.onPause() }
+    override fun onResume() { super.onResume(); resumed = true; app.storyMusic.foreground(true); lastHeartbeat = SystemClock.elapsedRealtime(); main.postDelayed(watchdog, 2_000); bridge?.emit("app.resume", null) }
+    override fun onPause() { resumed = false; app.storyMusic.foreground(false); app.backup.flush(); main.removeCallbacks(watchdog); super.onPause() }
 
     override fun onDestroy() {
         main.removeCallbacks(watchdog)

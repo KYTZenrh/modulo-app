@@ -48,9 +48,13 @@ interface BridgeMethods {
   /** YouTube Music song radio ("RDAMVM" + id), music only; also what autoplay appends. */
   'catalog.related': [{ id: string }, Track[]];
   /** Wrapped (host page only; data stays on the device). year = the Wrapped shown now (rolls over on 1 December). */
-  'wrapped.status': [{}, { year: number; today: string; years: number[] }];
+  'wrapped.status': [{}, { year: number | null;   /* null outside December */ today: string; years: number[] }];
   'wrapped.stats': [{ year: number }, object];
   'wrapped.clear': [{}, null];
+  'wrapped.prepareMusic': [{ tracks: Track[] }, null];
+  'wrapped.music': [{ tracks: Track[]; next: Track[] }, { id: string | null }];   // plays the first one not in the trash; [] = silence
+  'wrapped.mute': [{ on: boolean }, null];
+  'wrapped.musicStop': [{}, null];   // the user's own music goes on
   'wrapped.share': [{ x: number; y: number; width: number; height: number }, null];   // that part of the screen (device px) as PNG -> share sheet
   'update.check': [{}, { current: string; latest: string | null; notes: string | null; available: boolean }];
   'update.install': [{}, null];                                                           // downloads, then Android's installer asks

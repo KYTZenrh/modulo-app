@@ -136,7 +136,8 @@
 .wr-close { position: absolute; right: 8px; top: calc(env(safe-area-inset-top, 0px) + 22px); width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: #fff; z-index: 3; filter: drop-shadow(0 1px 4px rgba(0, 0, 0, .4)); }
 
 .wr-share { position: absolute; right: 52px; top: calc(env(safe-area-inset-top, 0px) + 22px); width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #fff; z-index: 3; filter: drop-shadow(0 1px 4px rgba(0, 0, 0, .4)); }
-.wr.shooting .wr-progress, .wr.shooting .wr-close, .wr.shooting .wr-share, .wr.shooting .wr-actions { visibility: hidden; }
+.wr-share.wr-sound { right: 96px; }
+.wr.shooting .wr-progress, .wr.shooting .wr-close, .wr.shooting .wr-share, .wr.shooting .wr-sound, .wr.shooting .wr-actions { visibility: hidden; }
 
 /* quiz, song journey, listening style */
 .wr-choices { display: flex; flex-direction: column; gap: 12px; width: 100%; margin-top: 16px; }

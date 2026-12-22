@@ -30,6 +30,7 @@ class ModuloApp : Application() {
     val lyricsOffsets by lazy { dev.modulo.app.lyrics.LyricsOffsets(moduloDir) }
     val library by lazy { Library(moduloDir) }
     val wrapped by lazy { dev.modulo.app.core.Wrapped(File(moduloDir, "wrapped")) }
+    val storyMusic by lazy { dev.modulo.app.playback.StoryMusic(this) }
     /** Outlives screens and the playback service: file writes that must finish. */
     val background = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.IO)
     val backup by lazy { dev.modulo.app.core.Backup(this) }

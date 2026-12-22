@@ -29,8 +29,8 @@ const SettingsViews = (() => {
     const addons = Addons.list();
     const wrappedStatus = await Native.call('wrapped.status');
     const backup = await Native.call('backup.status');
-    // years whose Wrapped is open: past years, and this year from 1 December
-    const wrappedYears = wrappedStatus.years.filter(y => y <= wrappedStatus.year).reverse();
+    // Wrapped can only be watched in December
+    const wrappedYears = wrappedStatus.year ? wrappedStatus.years.filter(y => y <= wrappedStatus.year).reverse() : [];
     const modeSel = h('div', { class: 'segmented', role: 'radiogroup', 'aria-label': 'Mode' }, ['system', 'dark', 'light'].map(m => h('button', {
       class: (s.mode || 'system') === m ? 'active' : '', role: 'radio', 'aria-checked': String((s.mode || 'system') === m), text: m[0].toUpperCase() + m.slice(1),
       onclick: e => { modeSel.querySelectorAll('button').forEach(b => { b.classList.toggle('active', b === e.currentTarget); b.setAttribute('aria-checked', String(b === e.currentTarget)); }); set({ mode: m }); } })));
@@ -52,7 +52,7 @@ const SettingsViews = (() => {
       ...section('Lyrics sources',
         settingRow('BetterLyrics', 'Word-synced lyrics for songs in its cache. Sends title, artist and length to lyrics-api.boidu.dev. The data looks Apple Music-derived; its licensing is unclear.', switchInput(s.lyricsBetter, v => set({ lyricsBetter: v })))),
       ...section('Wrapped',
-        settingRow('Collect listening data for Wrapped', 'Songs, artists, when and how long you listen. Stored only on this phone; your Wrapped opens every 1 December.',
+        settingRow('Collect listening data for Wrapped', 'Songs, artists, when and how long you listen. Stored only on this phone; your Wrapped opens on 1 December and closes when the month ends.',
           switchInput(!!s.wrappedConsent, v => set({ wrappedConsent: v }))),
         ...wrappedYears.map(y => link('Wrapped ' + y, y === wrappedStatus.year ? 'Your latest Wrapped' : 'Watch again', () => Wrapped.open(y), 'star')),
         settingRow('Delete Wrapped data', 'Removes every listening record kept for Wrapped.', btn('trash-2', 'Delete', async () => {
